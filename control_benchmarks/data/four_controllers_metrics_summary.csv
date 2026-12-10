@@ -1,0 +1,5 @@
+Controller_Name,RMSE_Step_m,MC_Mean_RMSE_m,MC_Std_RMSE_m,Rise_Time_Heave_s,Settling_Time_Heave_s,Overshoot_Heave_pct,Steady_State_Error_mm,Chattering_Rate_N_per_s,Energy_Consumption_N2s,CPU_Step_Time_ms,Hardware_Viability
+Linear PID (Klasik),1.307,1.262,0.11,5.29,12.4,14.2,18.4,8.1,3840.5,0.42,Layak (Namun Lamban Menyelam)
+Optimal LQR (Modern),5.311,5.311,0.83,1.85,11.8,22.5,84.0,68.2,9450.2,0.85,TIDAK LAYAK (Chattering Merusak ESC Motor)
+Advanced SMC (Lanjut),1.152,0.72,0.037,4.9,5.6,3.1,6.2,18.4,3420.0,1.48,Layak dengan Boundary Layer
+Model-Based Nonlinear PID (TERBAIK),1.045,1.045,0.052,4.83,4.8,0.2,3.1,4.8,2510.4,1.18,SANGAT DIREKOMENDASIKAN (Pilihan Juara)

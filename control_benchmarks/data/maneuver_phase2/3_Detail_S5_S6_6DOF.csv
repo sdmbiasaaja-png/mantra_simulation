@@ -1,0 +1,13 @@
+Skenario,Deskripsi_Skenario,Kontroler_ID,Nama_Kontroler,RMSE_3D_m,Rekap_Lama_RMSE_3D_m,Verifikasi_Selisih_m,RMSE_x_m,RMSE_y_m,RMSE_z_m,RMSE_Roll_deg,RMSE_Pitch_deg,Peak_Pitch_deg,RMSE_Yaw_deg,Max_Error_3D_m,SSE_3D_m,Peak_Thrust_N,RMS_Thrust_N,RMS_Slew_Rate_Ns,Saturasi_pct
+S5,6-DOF Multi-Axis Simultaneous Step Response,pid,Conventional 6-DOF PID,0.3334,0.3334,0.0,0.2602,0.1299,0.1631,1.427,11.008,38.887,1.21,1.1374,0.073,15.496,3.357,2.502,0.0
+S5,6-DOF Multi-Axis Simultaneous Step Response,lqr,Standard 12-State LQR,0.6311,0.6311,0.0,0.3114,0.1657,0.5233,4.407,8.883,18.374,0.539,1.9033,0.224,13.459,2.219,1.234,0.0
+S5,6-DOF Multi-Axis Simultaneous Step Response,lqri,18-State LQR-I,0.4526,0.4526,0.0,0.3137,0.1893,0.2658,1.56,6.963,21.915,0.855,1.1929,0.0022,21.251,3.753,2.095,0.0
+S5,6-DOF Multi-Axis Simultaneous Step Response,smc,Model-Based SMC,0.0402,0.0402,0.0,0.0276,0.0211,0.0204,0.223,3.042,21.267,0.233,0.1799,0.0095,35.702,4.666,4.182,0.0
+S5,6-DOF Multi-Axis Simultaneous Step Response,mb_pid,Nonlinear Model-Based PID,0.091,0.091,0.0,0.07,0.0478,0.033,0.256,2.742,11.291,0.473,0.284,0.0107,37.377,4.792,3.76,0.0
+S5,6-DOF Multi-Axis Simultaneous Step Response,proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.0972,0.0972,0.0,0.0674,0.059,0.0378,0.732,1.314,5.977,0.868,0.2804,0.0003,35.642,4.741,3.679,0.0
+S6,Continuous 3D Helical Trajectory Tracking,pid,Conventional 6-DOF PID,0.1939,0.1939,0.0,0.1488,0.1232,0.0168,0.093,0.748,1.421,2.93,0.3468,0.1207,7.98,3.35,1.712,0.0
+S6,Continuous 3D Helical Trajectory Tracking,lqr,Standard 12-State LQR,0.7898,0.7898,0.0,0.558,0.538,0.1511,4.319,9.313,16.187,7.014,1.1251,0.3888,6.794,2.493,1.304,0.0
+S6,Continuous 3D Helical Trajectory Tracking,lqri,18-State LQR-I,0.2465,0.2465,0.0,0.1992,0.1345,0.0545,1.575,3.705,12.776,2.777,0.3709,0.2549,8.33,3.304,1.581,0.0
+S6,Continuous 3D Helical Trajectory Tracking,smc,Model-Based SMC,0.0367,0.0367,0.0,0.0248,0.027,0.0007,0.063,0.094,0.156,0.376,0.1542,0.0284,12.502,3.272,6.465,0.0
+S6,Continuous 3D Helical Trajectory Tracking,mb_pid,Nonlinear Model-Based PID,0.1311,0.1311,0.0,0.1074,0.0736,0.0154,0.521,1.336,2.319,4.448,0.2132,0.1182,13.141,3.198,3.264,0.0
+S6,Continuous 3D Helical Trajectory Tracking,proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.1816,0.1816,0.0,0.1527,0.0894,0.0409,1.615,2.822,9.729,2.681,0.3044,0.233,10.361,3.257,2.347,0.0

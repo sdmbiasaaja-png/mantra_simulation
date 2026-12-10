@@ -1,0 +1,28 @@
+# ============================================================================
+# ROV MANTRA (mantrarov_ws) — Python Runtime, Control Benchmark & GUI Packages
+# ============================================================================
+# Note: ROS 2 Humble Python packages (rclpy, geometry_msgs, mavros_msgs, etc.)
+# are provided by /opt/ros/humble, and pymoos is compiled from python-moos
+# against ~/moos-ivp (see README.md Section 4.5).
+#
+# Install with:
+#   pip3 install --user -r requirements.txt
+# ============================================================================
+
+# Core 6-DOF Fossen Hydrodynamics, Optimal LQR/CARE & Plotting
+numpy>=1.21.0
+scipy>=1.8.0
+matplotlib>=3.5.0
+
+# Desktop Industrial Control GUI & 60 FPS OpenGL 3D Digital Twin
+PyQt5>=5.15.0
+PyOpenGL>=3.1.5
+Pillow>=9.0.0
+
+# Configuration, MAVLink Telemetry & Scientific Spreadsheet Summaries
+PyYAML>=6.0
+pymavlink>=2.4.37
+openpyxl>=3.0.9
+
+# Automated Mathematical, Control, Connectivity & Security Verification Suite
+pytest>=7.0.0

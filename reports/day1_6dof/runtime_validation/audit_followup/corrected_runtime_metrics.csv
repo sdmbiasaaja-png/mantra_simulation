@@ -1,0 +1,11 @@
+Metric_ID,Test_ID,Parameter,Unit,Gazebo_Runtime_Value,Gazebo_Std_Dev,Fossen_Model_Value,Absolute_Error,Relative_Error_Pct,Sample_Interval,Notes
+M_01_01,TEST_01,Terminal Heave Velocity vz (last 1s mean),m/s,0.132426,2.60e-06,0.135932,0.003505,2.579%,"t_rel in [2.26, 3.26] s (N=51)",Free buoyant rise from -1.97m to -1.55m. Zero collision. Pure open loop.
+M_01_02,TEST_01,Position Z Trajectory RMSE,m,0.005728,N/A,0.000000,0.005728,N/A,Full duration 0.0 to 3.26s (N=164),High trajectory fidelity between DART integrator and RK4.
+M_02_01,TEST_02,Terminal Heave Velocity w_term (last 2s mean),m/s,0.132429,0.00e+00,0.135934,0.003505,2.579%,"t_rel in [4.44, 6.44] s (N=101)",Rise from -3.96m to -3.11m. CAUTION: Initial vz was 0.1324 m/s (inherited momentum from set_pose).
+M_03_01,TEST_03,Steady-State Surge Velocity u_ss under +20N Wrench,m/s,0.551871,1.14e-08,0.551871,0.000000,0.0000%,"t_rel in [4.50, 5.40] s (N=46)",Exact drag balance 4*u + 58.42*u^2 = 20N. Wrench on base_link. Thrusters NOT used.
+M_03_02,TEST_03,Surge Velocity Profile Trajectory RMSE,m/s,0.004154,N/A,0.000000,0.004154,N/A,Full duration 0.0 to 10.00s (N=501),Includes +20N acceleration step and 4.5s unpowered hydrodynamic braking.
+M_04_01,TEST_04,Settling Time ts (|phi| < 0.5 deg),s,1.1600,N/A,1.1600,0.000000,0.00%,From t_rel=0 (phi0=7.69 deg) to ts=1.16s,phi0 started at 7.69 deg due to 0.5s pre-recording decay. Residual overshoot is only 0.039 deg.
+M_04_02,TEST_04,Roll Angle Trajectory RMSE,deg,0.002074,N/A,0.000000,0.002074,N/A,Full duration 0.0 to 3.98s (N=200),Linear damping ratio zeta=0.725; effective nonlinear damping ratio zeta_eff > 1.0 (overdamped).
+M_05_01,TEST_05,Phase 1 Surge Velocity u (+15N Surge Pulse),m/s,0.4502,2.47e-02,0.4519,0.0017,0.39%,"t_rel in [1.00, 1.90] s",Positive surge response verified quantitatively.
+M_05_02,TEST_05,Phase 2 Sway Velocity v (+15N Sway Pulse FRD),m/s,0.4308,2.41e-02,0.4322,0.0014,0.33%,"t_rel in [3.50, 4.40] s",Positive sway response verified quantitatively (injected as -15N FLU).
+M_05_03,TEST_05,Phase 3 Yaw Rate r (+2.5Nm Yaw Pulse FRD),rad/s,0.3203,3.90e-06,0.3203,0.0000,0.00%,"t_rel in [6.00, 6.90] s",Positive yaw response verified quantitatively (injected as -2.5Nm FLU).

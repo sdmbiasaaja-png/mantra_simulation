@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot name="bluerov2_heavy">
+  <!-- Base Link of BlueROV2 Heavy Configuration -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.011" rpy="0 0 0"/>
+      <mass value="13.0"/>
+      <inertia ixx="0.26" ixy="0" ixz="0" iyy="0.23" iyz="0" izz="0.37"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://bluerov2_gz/models/bluerov2_heavy/meshes/bluerov2_heavy.dae" scale="0.025 0.025 0.025"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.06" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.457 0.575 0.051"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ArduSub FRD Frame (Forward-Right-Down) -->
+  <link name="base_link_frd"/>
+  <joint name="base_link_to_frd" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_link_frd"/>
+    <origin xyz="0 0 0" rpy="3.14159265 0 0"/>
+  </joint>
+
+  <!-- Left Camera Link for Stereo POV -->
+  <link name="left_camera_link"/>
+  <joint name="base_link_to_left_camera" type="fixed">
+    <parent link="base_link"/>
+    <child link="left_camera_link"/>
+    <origin xyz="-0.15 0.18 -0.0675" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Ping360 Scanning Sonar Link -->
+  <link name="sonar_link"/>
+  <joint name="base_link_to_sonar" type="fixed">
+    <parent link="base_link"/>
+    <child link="sonar_link"/>
+    <origin xyz="0.12 0.0 -0.12" rpy="0 0 0"/>
+  </joint>
+</robot>
+

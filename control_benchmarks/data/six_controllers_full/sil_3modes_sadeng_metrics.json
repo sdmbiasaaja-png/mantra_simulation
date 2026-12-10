@@ -1,0 +1,44 @@
+{
+  "current_profile": "BMKG Pantai Sadeng Subsea (Fx=2.0N, Fy=6.0N)",
+  "runs": [
+    {
+      "arch": "PID",
+      "label": "CASCADED PID",
+      "screenshot": "sil_01_cascaded_pid.png",
+      "attitude_300dpi": "sil_attitude_300dpi_pid.png",
+      "lap_duration_s": 236.09,
+      "cte_cruise_rmse_m": 7.0299,
+      "depth_rmse_m": 1.2718,
+      "hold_depth_mean_m": 2.99,
+      "hold_roll_mean_deg": -0.09,
+      "hold_pitch_mean_deg": 0.11,
+      "avoidance_note": "Mulus melewati Paus_Biru & Kapal_Selam (0 putaran balik)"
+    },
+    {
+      "arch": "LQRI",
+      "label": "LQR-I (18-ST)",
+      "screenshot": "sil_02_lqri_18st.png",
+      "attitude_300dpi": "sil_attitude_300dpi_lqri.png",
+      "lap_duration_s": 78.44,
+      "cte_cruise_rmse_m": 3.7337,
+      "depth_rmse_m": 1.5268,
+      "hold_depth_mean_m": 2.991,
+      "hold_roll_mean_deg": -0.06,
+      "hold_pitch_mean_deg": 0.17,
+      "avoidance_note": "Mulus melewati Paus_Biru & Kapal_Selam (0 putaran balik)"
+    },
+    {
+      "arch": "FF_LQRI",
+      "label": "FF + LQR-I",
+      "screenshot": "sil_03_proposed_ff_lqri.png",
+      "attitude_300dpi": "sil_attitude_300dpi_ff_lqri.png",
+      "lap_duration_s": 79.68,
+      "cte_cruise_rmse_m": 0.9042,
+      "depth_rmse_m": 0.0127,
+      "hold_depth_mean_m": 3.006,
+      "hold_roll_mean_deg": 0.74,
+      "hold_pitch_mean_deg": -0.33,
+      "avoidance_note": "Mulus melewati Paus_Biru & Kapal_Selam (0 putaran balik)"
+    }
+  ]
+}

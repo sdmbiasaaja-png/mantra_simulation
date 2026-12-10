@@ -1,0 +1,71 @@
+{
+  "current_profile": "BMKG Pantai Sadeng Subsea (Fx=2.0N East, Fy=6.0N North, ENU)",
+  "waypoints_enu": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      24.0,
+      0.0
+    ],
+    [
+      24.0,
+      -8.0
+    ],
+    [
+      0.0,
+      -8.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "start_depth_m": 1.5,
+  "target_depth_m": 3.0,
+  "avoidance_enabled": false,
+  "enable_dive_under": false,
+  "cruise_speed_m_s": 0.38,
+  "runs": [
+    {
+      "arch": "PID",
+      "label": "CASCADED PID",
+      "csv_path": "control_benchmarks/data/sil_phase3/SIL_4WP_PID_timeseries.csv",
+      "samples_count": 4800,
+      "has_rc_out_pwm": true,
+      "mission_completion_time_s": 260.03,
+      "waypoint_reached_count": 2,
+      "cte_rmse_m": 0.4678,
+      "depth_rmse_m": 0.0273,
+      "bridge_loop_rate_hz": 20.0,
+      "bridge_mean_dt_ms": 50.0
+    },
+    {
+      "arch": "LQRI",
+      "label": "LQR-I (18-ST)",
+      "csv_path": "control_benchmarks/data/sil_phase3/SIL_4WP_LQRI_timeseries.csv",
+      "samples_count": 4821,
+      "has_rc_out_pwm": true,
+      "mission_completion_time_s": 260.02,
+      "waypoint_reached_count": 2,
+      "cte_rmse_m": 0.1672,
+      "depth_rmse_m": 0.0252,
+      "bridge_loop_rate_hz": 20.0,
+      "bridge_mean_dt_ms": 50.0
+    },
+    {
+      "arch": "FF_LQRI",
+      "label": "Proposed FF + LQR-I",
+      "csv_path": "control_benchmarks/data/sil_phase3/SIL_4WP_FF_LQRI_timeseries.csv",
+      "samples_count": 1550,
+      "has_rc_out_pwm": true,
+      "mission_completion_time_s": 80.49,
+      "waypoint_reached_count": 4,
+      "cte_rmse_m": 0.1206,
+      "depth_rmse_m": 0.0572,
+      "bridge_loop_rate_hz": 20.0,
+      "bridge_mean_dt_ms": 50.0
+    }
+  ]
+}

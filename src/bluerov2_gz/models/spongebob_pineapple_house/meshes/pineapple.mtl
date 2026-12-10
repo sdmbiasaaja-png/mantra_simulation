@@ -1,0 +1,6 @@
+newmtl pineapple_mat
+Kd 0.950 0.550 0.100
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+map_Kd ../materials/textures/pineapple_albedo.png

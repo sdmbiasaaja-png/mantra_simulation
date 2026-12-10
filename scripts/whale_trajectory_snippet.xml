@@ -1,0 +1,258 @@
+        <trajectory id="0" type="swim">
+          <waypoint>
+            <time>0.0</time>
+            <pose>-8.00 14.00 -4.10 0.000 0.030 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>2.5</time>
+            <pose>-5.56 14.00 -4.03 0.000 0.029 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>5.0</time>
+            <pose>-3.13 14.00 -3.97 0.000 0.028 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>7.5</time>
+            <pose>-0.69 14.00 -3.91 0.000 0.025 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>10.0</time>
+            <pose>1.75 14.00 -3.85 0.000 0.021 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>12.5</time>
+            <pose>4.18 14.00 -3.81 0.000 0.017 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>15.0</time>
+            <pose>6.62 14.00 -3.78 0.000 0.011 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>17.5</time>
+            <pose>9.06 14.00 -3.76 0.000 0.006 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>20.0</time>
+            <pose>11.50 14.00 -3.75 0.000 0.000 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>22.5</time>
+            <pose>13.93 14.00 -3.76 0.000 -0.006 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>25.0</time>
+            <pose>16.37 14.00 -3.78 0.000 -0.011 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>27.5</time>
+            <pose>18.81 14.00 -3.81 0.000 -0.017 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>30.0</time>
+            <pose>21.24 14.00 -3.85 0.000 -0.021 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>32.5</time>
+            <pose>23.68 14.00 -3.91 0.000 -0.025 0.000</pose>
+          </waypoint>
+          <waypoint>
+            <time>35.0</time>
+            <pose>26.12 14.00 -3.97 0.060 -0.028 -0.008</pose>
+          </waypoint>
+          <waypoint>
+            <time>37.5</time>
+            <pose>28.54 13.77 -4.03 0.060 -0.029 -0.182</pose>
+          </waypoint>
+          <waypoint>
+            <time>40.0</time>
+            <pose>30.89 13.12 -4.10 0.060 -0.030 -0.357</pose>
+          </waypoint>
+          <waypoint>
+            <time>42.5</time>
+            <pose>33.08 12.08 -4.17 0.060 -0.029 -0.531</pose>
+          </waypoint>
+          <waypoint>
+            <time>45.0</time>
+            <pose>35.07 10.67 -4.23 0.060 -0.028 -0.705</pose>
+          </waypoint>
+          <waypoint>
+            <time>47.5</time>
+            <pose>36.78 8.93 -4.29 0.060 -0.025 -0.879</pose>
+          </waypoint>
+          <waypoint>
+            <time>50.0</time>
+            <pose>38.16 6.93 -4.35 0.060 -0.021 -1.053</pose>
+          </waypoint>
+          <waypoint>
+            <time>52.5</time>
+            <pose>39.18 4.72 -4.39 0.060 -0.017 -1.227</pose>
+          </waypoint>
+          <waypoint>
+            <time>55.0</time>
+            <pose>39.80 2.37 -4.42 0.060 -0.011 -1.401</pose>
+          </waypoint>
+          <waypoint>
+            <time>57.5</time>
+            <pose>40.00 -0.06 -4.44 0.060 -0.006 -1.575</pose>
+          </waypoint>
+          <waypoint>
+            <time>60.0</time>
+            <pose>39.78 -2.48 -4.45 0.060 -0.000 -1.749</pose>
+          </waypoint>
+          <waypoint>
+            <time>62.5</time>
+            <pose>39.14 -4.83 -4.44 0.060 0.006 -1.923</pose>
+          </waypoint>
+          <waypoint>
+            <time>65.0</time>
+            <pose>38.10 -7.03 -4.42 0.060 0.011 -2.097</pose>
+          </waypoint>
+          <waypoint>
+            <time>67.5</time>
+            <pose>36.70 -9.02 -4.39 0.060 0.017 -2.271</pose>
+          </waypoint>
+          <waypoint>
+            <time>70.0</time>
+            <pose>34.98 -10.74 -4.35 0.060 0.021 -2.445</pose>
+          </waypoint>
+          <waypoint>
+            <time>72.5</time>
+            <pose>32.98 -12.13 -4.29 0.060 0.025 -2.619</pose>
+          </waypoint>
+          <waypoint>
+            <time>75.0</time>
+            <pose>30.78 -13.16 -4.23 0.060 0.028 -2.793</pose>
+          </waypoint>
+          <waypoint>
+            <time>77.5</time>
+            <pose>28.42 -13.79 -4.17 0.060 0.029 -2.968</pose>
+          </waypoint>
+          <waypoint>
+            <time>80.0</time>
+            <pose>26.00 -14.00 -4.10 0.000 0.030 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>82.5</time>
+            <pose>23.56 -14.00 -4.03 0.000 0.029 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>85.0</time>
+            <pose>21.13 -14.00 -3.97 0.000 0.028 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>87.5</time>
+            <pose>18.69 -14.00 -3.91 0.000 0.025 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>90.0</time>
+            <pose>16.25 -14.00 -3.85 0.000 0.021 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>92.5</time>
+            <pose>13.82 -14.00 -3.81 0.000 0.017 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>95.0</time>
+            <pose>11.38 -14.00 -3.78 0.000 0.011 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>97.5</time>
+            <pose>8.94 -14.00 -3.76 0.000 0.006 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>100.0</time>
+            <pose>6.50 -14.00 -3.75 0.000 0.000 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>102.5</time>
+            <pose>4.07 -14.00 -3.76 0.000 -0.006 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>105.0</time>
+            <pose>1.63 -14.00 -3.78 0.000 -0.011 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>107.5</time>
+            <pose>-0.81 -14.00 -3.81 0.000 -0.017 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>110.0</time>
+            <pose>-3.24 -14.00 -3.85 0.000 -0.021 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>112.5</time>
+            <pose>-5.68 -14.00 -3.91 0.000 -0.025 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>115.0</time>
+            <pose>-8.12 -14.00 -3.97 0.060 -0.028 3.133</pose>
+          </waypoint>
+          <waypoint>
+            <time>117.5</time>
+            <pose>-10.54 -13.77 -4.03 0.060 -0.029 2.959</pose>
+          </waypoint>
+          <waypoint>
+            <time>120.0</time>
+            <pose>-12.89 -13.12 -4.10 0.060 -0.030 2.785</pose>
+          </waypoint>
+          <waypoint>
+            <time>122.5</time>
+            <pose>-15.08 -12.08 -4.17 0.060 -0.029 2.611</pose>
+          </waypoint>
+          <waypoint>
+            <time>125.0</time>
+            <pose>-17.07 -10.67 -4.23 0.060 -0.028 2.437</pose>
+          </waypoint>
+          <waypoint>
+            <time>127.5</time>
+            <pose>-18.78 -8.93 -4.29 0.060 -0.025 2.263</pose>
+          </waypoint>
+          <waypoint>
+            <time>130.0</time>
+            <pose>-20.16 -6.93 -4.35 0.060 -0.021 2.089</pose>
+          </waypoint>
+          <waypoint>
+            <time>132.5</time>
+            <pose>-21.18 -4.72 -4.39 0.060 -0.017 1.915</pose>
+          </waypoint>
+          <waypoint>
+            <time>135.0</time>
+            <pose>-21.80 -2.37 -4.42 0.060 -0.011 1.741</pose>
+          </waypoint>
+          <waypoint>
+            <time>137.5</time>
+            <pose>-22.00 0.06 -4.44 0.060 -0.006 1.567</pose>
+          </waypoint>
+          <waypoint>
+            <time>140.0</time>
+            <pose>-21.78 2.48 -4.45 0.060 -0.000 1.393</pose>
+          </waypoint>
+          <waypoint>
+            <time>142.5</time>
+            <pose>-21.14 4.83 -4.44 0.060 0.006 1.218</pose>
+          </waypoint>
+          <waypoint>
+            <time>145.0</time>
+            <pose>-20.10 7.03 -4.42 0.060 0.011 1.044</pose>
+          </waypoint>
+          <waypoint>
+            <time>147.5</time>
+            <pose>-18.70 9.02 -4.39 0.060 0.017 0.870</pose>
+          </waypoint>
+          <waypoint>
+            <time>150.0</time>
+            <pose>-16.98 10.74 -4.35 0.060 0.021 0.696</pose>
+          </waypoint>
+          <waypoint>
+            <time>152.5</time>
+            <pose>-14.98 12.13 -4.29 0.060 0.025 0.522</pose>
+          </waypoint>
+          <waypoint>
+            <time>155.0</time>
+            <pose>-12.78 13.16 -4.23 0.060 0.028 0.348</pose>
+          </waypoint>
+          <waypoint>
+            <time>157.5</time>
+            <pose>-10.42 13.79 -4.17 0.060 0.029 0.174</pose>
+          </waypoint>
+        </trajectory>

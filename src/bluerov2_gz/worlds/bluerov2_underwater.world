@@ -1,0 +1,124 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="bluerov2_underwater">
+
+    <!-- Base Gazebo plugins -->
+    <plugin
+        filename="gz-sim-physics-system"
+        name="gz::sim::systems::Physics">
+    </plugin>
+    <plugin
+        filename="gz-sim-user-commands-system"
+        name="gz::sim::systems::UserCommands">
+    </plugin>
+    <plugin
+        filename="gz-sim-scene-broadcaster-system"
+        name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+
+    <!-- Particle Emitter System for Dynamic Environmental Weather (Pantai Sadeng Sea Rain/Storm) -->
+    <plugin
+        filename="gz-sim-particle-emitter-system"
+        name="gz::sim::systems::ParticleEmitter">
+    </plugin>
+
+    <!-- IMU plugin manages all IMU sensors -->
+    <plugin filename="libgz-sim-imu-system.so"
+            name="gz::sim::systems::Imu">
+    </plugin>
+
+    <!-- Buoyancy plugin manages buoyancy for all models -->
+    <plugin
+        filename="gz-sim-buoyancy-system"
+        name="gz::sim::systems::Buoyancy">
+      <!-- Fluid density is 1 (air) above 0 and 1000 (water) below 0 -->
+      <graded_buoyancy>
+        <default_density>1000</default_density>
+        <density_change>
+          <above_depth>0</above_depth>
+          <density>1</density>
+        </density_change>
+      </graded_buoyancy>
+      <!-- Enable by model name -->
+      <enable>bluerov2</enable>
+    </plugin>
+
+    <!-- Photorealistic Ocean Atmosphere, Dynamic Sky Dome & Clouds -->
+    <scene>
+      <ambient>0.65 0.65 0.65 1.0</ambient>
+      <background>0.4 0.7 0.95 1.0</background>
+      <shadows>true</shadows>
+      <sky>
+        <time>12.0</time>
+        <sunrise>6.0</sunrise>
+        <sunset>18.0</sunset>
+        <clouds>
+          <speed>0.5</speed>
+          <humidity>0.55</humidity>
+          <mean_size>0.08</mean_size>
+        </clouds>
+      </sky>
+    </scene>
+
+    <!-- Natural Oceanic Sunlight with Shadows -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 30 0 0 0</pose>
+      <diffuse>0.95 0.95 0.90 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.3 0.2 -1.0</direction>
+    </light>
+
+    <!-- Dynamic Tropical Sea Rain Generator for Pantai Sadeng Hujan & Badai -->
+    <model name="rain_generator">
+      <static>true</static>
+      <!-- Positioned at z=4m above surface, emitting downwards (pitch=3.14159) through the entire water column -->
+      <pose>0 0 4 0 3.14159265 0</pose>
+      <link name="rain_link">
+        <particle_emitter name="rain_emitter" type="box">
+          <emitting>false</emitting>
+          <size>50 50 1</size>
+          <particle_size>0.08 1.8 0.08</particle_size>
+          <lifetime>2.2</lifetime>
+          <min_velocity>12.0</min_velocity>
+          <max_velocity>18.0</max_velocity>
+          <scale_rate>0.0</scale_rate>
+          <rate>1200</rate>
+          <material>
+            <ambient>0.85 0.92 1.00 0.90</ambient>
+            <diffuse>0.85 0.92 1.00 0.90</diffuse>
+            <specular>1.00 1.00 1.00 1.00</specular>
+          </material>
+          <color_start>0.85 0.95 1.00 0.90</color_start>
+          <color_end>0.50 0.70 0.90 0.35</color_end>
+        </particle_emitter>
+      </link>
+      <plugin
+          filename="gz-sim-particle-emitter-system"
+          name="gz::sim::systems::ParticleEmitter">
+      </plugin>
+    </model>
+
+    <include>
+      <uri>model://sand_heightmap</uri>
+      <pose>0 7 -10 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://bluerov2</uri>
+      <pose>0 0 -2 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://axes</uri>
+      <pose>0 0 0.2 0 0 0</pose>
+    </include>
+
+  </world>
+</sdf>

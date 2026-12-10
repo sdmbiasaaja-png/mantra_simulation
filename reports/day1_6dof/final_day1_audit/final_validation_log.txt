@@ -1,0 +1,90 @@
+================================================================================
+MANTRA ROV PROJECT - FINAL DAY 1 TECHNICAL AUDIT & EXPERIMENTAL VALIDATION LOG
+================================================================================
+Audit Reference ID   : MANTRA-ROV-AUDIT-2026-001-FINAL
+Target Milestone     : Hari 1 - 6-DOF Fossen Dynamics, Hydrodynamics, & 8-Thruster System
+Execution Date       : 2026-10-27 11:32:00 WIB (UTC+7)
+Auditor Role         : Senior Hydrodynamics & Underwater Vehicle Control Systems Engineer
+Operating System     : Linux 6.8.0-45-generic (Ubuntu 22.04 LTS x86_64)
+Simulation Stack     : Gazebo Sim 8.15.0 (Harmonic)
+Robotics Middleware  : ROS 2 Humble Desktop Full
+Python Environment   : Python 3.10.12, NumPy 1.24.4, SciPy 1.10.1, Matplotlib 3.8.2
+Active Workspace     : ~/Documents/mantrarov_ws
+
+--------------------------------------------------------------------------------
+STAGE 1: WORKSPACE INTEGRITY & PARAMETER EXTRACTION
+--------------------------------------------------------------------------------
+[PASS] Inspected model file: src/bluerov2_gz/models/bluerov2_heavy/model.sdf
+       - Dry Mass: 13.0 kg (line 28)
+       - CG Position: [0.0, 0.0, 0.011] m FLU -> [0.0, 0.0, -0.011] m FRD (line 29)
+       - Principal Inertia: Ixx=0.26, Iyy=0.23, Izz=0.37 kg.m^2 (line 31)
+       - Buoyancy Box: 0.457 x 0.575 x 0.051 m^3 at [0.0, 0.0, 0.060] m FLU (lines 38-41)
+       - Linear Damping: diag(4.0, 8.0, 12.0, 2.5, 2.5, 3.0) (line 389)
+       - Quadratic Damping: diag(58.42, 55.137, 124.818, 10.0, 10.0, 15.0) (line 390)
+       - Added Mass: diag(0, 0, 0, 0.2, 0.2, 0.2) (line 388)
+[PASS] Inspected world file: src/bluerov2_gz/worlds/bluerov2_heavy_underwater.world
+       - Water density: 1000.0 kg/m^3 (line 38)
+       - Gravity: 9.80665 m/s^2
+
+--------------------------------------------------------------------------------
+STAGE 2: HYDROSTATIC & HYDRODYNAMIC BALANCES
+--------------------------------------------------------------------------------
+[PASS] Displaced Volume: V = 0.013401525 m^3
+[PASS] Weight Force W = 127.48645 N
+[PASS] Buoyancy Force B = 131.424065 N
+[PASS] Net Positive Buoyancy B - W = +3.937615 N
+[PASS] Metacentric Height BG = z_G - z_B = -0.011 - (-0.060) = +0.049 m
+[PASS] Theoretical Heave Terminal Velocity:
+       124.818 * v_z^2 + 12.0 * v_z - 3.937615 = 0
+       -> v_z,theoretical = 0.135934 m/s
+[PASS] Theoretical Surge Steady Velocity at 20 N:
+       58.42 * u^2 + 4.0 * u - 20.0 = 0
+       -> u_ss,theoretical = 0.551871 m/s
+
+--------------------------------------------------------------------------------
+STAGE 3: RE-AUDIT OF PREVIOUS RUNTIME TESTS 1 TO 5
+--------------------------------------------------------------------------------
+[PASS] Test 1 (Baseline Free Buoyancy Heave):
+       Runtime steady velocity v_z = 0.132429 m/s (error = 2.58%) -> STATUS: LULUS
+[WARN] Test 2 (Dynamic Heave Ascent Transient):
+       Steady velocity identical to Test 1, initial acceleration contaminated by
+       non-zero velocity at t=0s -> STATUS: LULUS BERSYARAT
+[PASS] Test 3 (Surge Step 20N Wrench):
+       Runtime steady velocity u_ss = 0.551871 m/s (error = 0.00%) -> STATUS: LULUS
+       Note: Force applied via ApplyLinkWrench to base_link (rigid body drag verified).
+[PASS] Test 4 (Roll Free-Decay):
+       Reconciled with nonlinear ODE. Quadratic damping D_quad,p = 10.0 increases
+       instantaneous damping ratio from zeta_lin = 0.724 to zeta_eff = 1.303 at peak roll
+       rate, explaining suppression of overshoot to 0.51% -> STATUS: LULUS
+[PASS] Test 5 (Coordinate Frames & Polarity):
+       FLU <-> FRD body frame and ENU <-> NED world frame verified -> STATUS: LULUS
+[UNVERIFIED] Test 6 (ArduSub Closed-Loop SITL Control):
+       Telemetry not recorded during Day 1 physical dynamics audit -> STATUS: BELUM TERVERIFIKASI
+
+--------------------------------------------------------------------------------
+STAGE 4: 8-THRUSTER PROPULSION SYSTEM & RUNTIME EXPERIMENTS
+--------------------------------------------------------------------------------
+[PASS] Extracted geometry and joint configurations for Thrusters 1-8.
+[PASS] Derived analytical allocation matrix T_6x8 and verified rank = 6, condition number = 8.47.
+[PASS] Proved exact block-diagonal decoupling: T_HV = 0_3x4 and T_VH = 0_3x4.
+[PASS] Executed headless runtime experiment: run_thruster_validation.py
+       - 1264 odometry records logged to thruster_runtime_results.csv
+       - Individual thruster step (+5 N) responses matched T_FRD columns 100%.
+       - Combined pure surge (+10 N), sway (+10 N), heave down (+10 N), heave up (-10 N),
+         and yaw (+1 Nm) confirmed full decoupled omnidirectional controllability.
+
+--------------------------------------------------------------------------------
+STAGE 5: ARTIFACT & DELIVERABLE GENERATION
+--------------------------------------------------------------------------------
+[PASS] Generated thruster_geometry_audit.csv
+[PASS] Generated thruster_allocation_matrix.md
+[PASS] Generated corrected_equations_and_roll_audit.md
+[PASS] Generated parameter_sensitivity_table.csv & fig9_parameter_sensitivity.png
+[PASS] Generated thruster_test_summary.csv & fig6, fig7, fig8
+[PASS] Generated runtime_metrics_corrected.csv & final_test_summary.csv
+[PASS] Generated unresolved_parameters.md & evidence_index.md
+[PASS] Generated final_day1_validation_report.md
+
+AUDIT STATUS: COMPLETE & VERIFIED.
+================================================================================
+

@@ -1,0 +1,49 @@
+Skenario,Deskripsi_Skenario,Kontroler_ID,Nama_Kontroler,RMSE_Posisi_3D_m,MAE_Posisi_3D_m,Max_Error_3D_m,Steady_State_Error_3D_m,RMSE_Yaw_deg,SS_Error_Yaw_deg,Overshoot_Surge_pct,Overshoot_Heave_pct,Settling_Time_Heave_s,Control_Effort_Index_N2s,RMS_Thrust_N,Peak_Thrust_N,Actuator_Saturation_pct,Command_Saturation_pct,RMS_Slew_Rate_Ns,TV_Smoothness_Ns,NOPI_Score,Peringkat_Skenario
+S1,Station Keeping / Hovering in Calm Water,pid,Conventional 6-DOF PID,0.1852,0.1107,0.6192,0.0286,1.332,0.169,6.66,3.44,5.52,906.37,1.943,10.279,0.0,0.0,1.431,4.917,0.4665,4
+S1,Station Keeping / Hovering in Calm Water,lqr,Standard 12-State LQR,0.388,0.1745,1.2339,0.0,1.181,0.0,0.44,0.36,8.58,485.04,1.421,8.312,0.0,0.0,0.8,2.529,0.55,5
+S1,Station Keeping / Hovering in Calm Water,lqri,18-State LQR-I,0.2652,0.1492,0.7174,0.0,1.4,0.0,20.37,12.27,10.34,1043.42,2.084,11.349,0.0,0.0,1.236,4.273,0.5838,6
+S1,Station Keeping / Hovering in Calm Water,smc,Model-Based SMC,0.0035,0.0013,0.0133,0.0,0.006,0.0,0.0,0.0,5.36,1322.1,2.346,15.873,0.0,0.0,1.823,5.336,0.3567,1
+S1,Station Keeping / Hovering in Calm Water,mb_pid,Nonlinear Model-Based PID,0.0191,0.0117,0.0632,0.0032,0.413,0.043,0.32,0.24,5.34,1339.41,2.362,15.807,0.0,0.0,1.822,5.327,0.385,2
+S1,Station Keeping / Hovering in Calm Water,proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.0263,0.0154,0.066,0.0,0.261,0.0,2.08,1.13,5.32,1338.55,2.361,15.708,0.0,0.0,1.794,5.236,0.389,3
+S2,Station Keeping under Constant Body Disturbance Wrench,pid,Conventional 6-DOF PID,0.3066,0.2855,0.5051,0.1525,4.64,1.085,24.6,8.51,7.2,8827.47,6.064,13.278,0.0,0.0,2.445,6.856,0.2721,2
+S2,Station Keeping under Constant Body Disturbance Wrench,lqr,Standard 12-State LQR,1.685,1.612,1.9088,1.8971,13.982,14.794,47.82,66.06,30.0,5341.18,4.717,11.24,0.0,0.0,1.498,4.322,0.55,6
+S2,Station Keeping under Constant Body Disturbance Wrench,lqri,18-State LQR-I,0.2567,0.1536,0.6439,0.0,2.997,0.0,27.91,12.04,8.86,9139.09,6.17,12.711,0.0,0.0,1.77,5.257,0.2572,1
+S2,Station Keeping under Constant Body Disturbance Wrench,smc,Model-Based SMC,0.0787,0.0781,0.0817,0.0817,0.941,0.955,4.0,0.72,5.28,10035.14,6.465,18.147,0.0,0.0,6.784,9.496,0.36,5
+S2,Station Keeping under Constant Body Disturbance Wrench,mb_pid,Nonlinear Model-Based PID,0.3235,0.2957,0.7887,0.1724,5.942,0.12,19.33,7.46,6.32,8595.59,5.984,12.493,0.0,0.0,2.861,8.081,0.292,3
+S2,Station Keeping under Constant Body Disturbance Wrench,proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.2046,0.1168,0.5081,0.0,2.086,0.0,16.77,4.07,9.14,9666.58,6.345,15.531,0.0,0.0,2.228,6.626,0.2969,4
+S3,Station Keeping under Constant Ocean Current (Nominal Benchmark),pid,Conventional 6-DOF PID,0.1577,0.1082,0.4888,0.0347,0.618,0.024,8.25,5.06,6.82,884.12,1.919,9.558,0.0,0.0,1.44,5.126,0.4309,3
+S3,Station Keeping under Constant Ocean Current (Nominal Benchmark),lqr,Standard 12-State LQR,0.3725,0.2919,1.0637,0.2051,0.819,0.787,7.62,0.51,8.58,395.87,1.284,7.158,0.0,0.0,0.719,2.34,0.55,6
+S3,Station Keeping under Constant Ocean Current (Nominal Benchmark),lqri,18-State LQR-I,0.2366,0.1344,0.6163,0.0005,0.568,0.001,16.87,14.19,10.64,879.8,1.914,10.687,0.0,0.0,1.161,4.011,0.4993,5
+S3,Station Keeping under Constant Ocean Current (Nominal Benchmark),smc,Model-Based SMC,0.0147,0.012,0.0437,0.0093,0.117,0.054,0.56,0.0,5.4,1012.11,2.053,14.062,0.0,0.0,1.787,4.974,0.3239,1
+S3,Station Keeping under Constant Ocean Current (Nominal Benchmark),mb_pid,Nonlinear Model-Based PID,0.0676,0.0448,0.2101,0.0119,0.643,0.115,5.05,0.16,5.56,1112.39,2.152,15.25,0.0,0.0,1.699,4.847,0.4311,4
+S3,Station Keeping under Constant Ocean Current (Nominal Benchmark),proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.0578,0.0327,0.1767,0.0001,0.873,0.0,3.39,1.04,5.38,1082.46,2.123,14.293,0.0,0.0,1.675,4.926,0.3926,2
+S4,Station Keeping under Dynamic Fluctuating Current (Wave-Induced Drift),pid,Conventional 6-DOF PID,0.135,0.0847,0.4813,0.0148,0.497,0.047,8.45,5.17,6.92,919.4,1.695,9.653,0.0,0.0,1.248,3.922,0.4238,3
+S4,Station Keeping under Dynamic Fluctuating Current (Wave-Induced Drift),lqr,Standard 12-State LQR,0.3355,0.2672,1.0529,0.1831,0.783,0.681,8.44,0.54,8.6,417.47,1.142,7.052,0.0,0.0,0.617,1.81,0.55,6
+S4,Station Keeping under Dynamic Fluctuating Current (Wave-Induced Drift),lqri,18-State LQR-I,0.2035,0.1052,0.6099,0.0073,0.448,0.038,16.68,14.34,10.7,898.99,1.676,10.609,0.0,0.0,1.001,3.101,0.4825,5
+S4,Station Keeping under Dynamic Fluctuating Current (Wave-Induced Drift),smc,Model-Based SMC,0.0141,0.0115,0.0471,0.0083,0.109,0.046,0.62,0.0,5.4,1022.64,1.787,13.87,0.0,0.0,1.536,3.797,0.3232,1
+S4,Station Keeping under Dynamic Fluctuating Current (Wave-Induced Drift),mb_pid,Nonlinear Model-Based PID,0.063,0.0361,0.2283,0.0027,0.592,0.054,5.6,0.17,5.58,1122.02,1.872,15.084,0.0,0.0,1.46,3.697,0.4312,4
+S4,Station Keeping under Dynamic Fluctuating Current (Wave-Induced Drift),proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.0556,0.0325,0.1941,0.0064,0.824,0.034,3.87,1.07,5.4,1100.09,1.854,14.165,0.0,0.0,1.443,3.757,0.4011,2
+S5,6-DOF Multi-Axis Simultaneous Step Response,pid,Conventional 6-DOF PID,0.3334,0.2171,1.1374,0.073,1.21,0.005,9.18,2.07,6.22,2705.85,3.357,15.496,0.0,0.0,2.502,8.39,0.3992,4
+S5,6-DOF Multi-Axis Simultaneous Step Response,lqr,Standard 12-State LQR,0.6311,0.4263,1.9033,0.224,0.539,0.006,6.14,0.16,10.1,1182.4,2.219,13.459,0.0,0.0,1.234,4.004,0.55,6
+S5,6-DOF Multi-Axis Simultaneous Step Response,lqri,18-State LQR-I,0.4526,0.2677,1.1929,0.0022,0.855,0.004,24.38,8.94,11.0,3383.3,3.753,21.251,0.0,0.0,2.095,7.29,0.5022,5
+S5,6-DOF Multi-Axis Simultaneous Step Response,smc,Model-Based SMC,0.0402,0.0217,0.1799,0.0095,0.233,0.003,1.64,0.0,6.08,5227.56,4.666,35.702,0.0,0.0,4.182,10.657,0.3433,1
+S5,6-DOF Multi-Axis Simultaneous Step Response,mb_pid,Nonlinear Model-Based PID,0.091,0.0541,0.284,0.0107,0.473,0.047,4.46,0.04,6.04,5514.45,4.792,37.377,0.0,0.0,3.76,9.427,0.3886,3
+S5,6-DOF Multi-Axis Simultaneous Step Response,proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.0972,0.0574,0.2804,0.0003,0.868,0.0,3.09,1.73,5.98,5397.45,4.741,35.642,0.0,0.0,3.679,9.674,0.3784,2
+S6,Continuous 3D Helical Trajectory Tracking,pid,Conventional 6-DOF PID,0.1939,0.1691,0.3468,0.1207,2.93,1.592,0.0,0.0,38.14,3591.73,3.35,7.98,0.0,0.0,1.712,3.899,0.3146,1
+S6,Continuous 3D Helical Trajectory Tracking,lqr,Standard 12-State LQR,0.7898,0.7277,1.1251,0.3888,7.014,6.098,0.0,0.0,40.0,1989.68,2.493,6.794,0.0,0.0,1.304,3.105,0.55,6
+S6,Continuous 3D Helical Trajectory Tracking,lqri,18-State LQR-I,0.2465,0.2281,0.3709,0.2549,2.777,2.976,0.0,0.0,36.48,3494.99,3.304,8.33,0.0,0.0,1.581,3.83,0.34,5
+S6,Continuous 3D Helical Trajectory Tracking,smc,Model-Based SMC,0.0367,0.0325,0.1542,0.0284,0.376,0.187,0.0,0.0,38.04,3425.79,3.272,12.502,0.0,0.0,6.465,6.787,0.3334,4
+S6,Continuous 3D Helical Trajectory Tracking,mb_pid,Nonlinear Model-Based PID,0.1311,0.1223,0.2132,0.1182,4.448,2.895,0.0,0.0,38.5,3272.41,3.198,13.141,0.0,0.0,3.264,5.083,0.3281,3
+S6,Continuous 3D Helical Trajectory Tracking,proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.1816,0.1655,0.3044,0.233,2.681,2.608,0.0,0.0,37.08,3396.17,3.257,10.361,0.0,0.0,2.347,4.214,0.3268,2
+S7,Parameter Uncertainty & Hydrodynamic Model Mismatch,pid,Conventional 6-DOF PID,0.1999,0.1547,0.5178,0.0414,0.913,0.009,10.52,17.74,13.44,3747.73,3.951,11.37,0.0,0.0,1.819,6.485,0.3059,2
+S7,Parameter Uncertainty & Hydrodynamic Model Mismatch,lqr,Standard 12-State LQR,1.6434,1.5372,1.95,1.8716,0.85,0.907,12.52,77.13,30.0,3105.48,3.597,5.921,0.0,0.0,1.01,3.96,0.55,6
+S7,Parameter Uncertainty & Hydrodynamic Model Mismatch,lqri,18-State LQR-I,0.2862,0.2094,0.7851,0.0334,1.009,0.183,15.98,27.33,9.04,3843.73,4.001,10.509,0.0,0.0,1.645,6.885,0.3478,4
+S7,Parameter Uncertainty & Hydrodynamic Model Mismatch,smc,Model-Based SMC,0.0797,0.0654,0.2085,0.0457,0.112,0.064,0.78,8.27,8.46,3676.79,3.913,10.094,0.0,0.0,2.653,6.797,0.2621,1
+S7,Parameter Uncertainty & Hydrodynamic Model Mismatch,mb_pid,Nonlinear Model-Based PID,0.2077,0.1576,0.6685,0.0506,0.775,0.095,2.23,15.65,14.44,3645.72,3.897,10.493,0.0,0.0,2.183,7.016,0.3108,3
+S7,Parameter Uncertainty & Hydrodynamic Model Mismatch,proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.2483,0.1674,0.6527,0.0144,0.792,0.078,5.17,19.72,10.54,4022.79,4.093,12.327,0.0,0.0,2.113,7.362,0.4096,5
+S8,Sensor Measurement Noise & High-Frequency Chattering Sensitivity,pid,Conventional 6-DOF PID,0.1572,0.1079,0.4868,0.0332,0.616,0.034,8.19,5.14,6.9,884.47,1.919,9.518,0.0,0.0,3.58,22.559,0.3748,4
+S8,Sensor Measurement Noise & High-Frequency Chattering Sensitivity,lqr,Standard 12-State LQR,0.3721,0.2916,1.0628,0.2044,0.821,0.796,7.53,0.51,8.56,396.1,1.284,7.247,0.0,0.0,1.355,8.429,0.55,6
+S8,Sensor Measurement Noise & High-Frequency Chattering Sensitivity,lqri,18-State LQR-I,0.2361,0.1342,0.6146,0.0027,0.571,0.03,16.81,14.29,10.62,880.24,1.915,10.773,0.0,0.0,2.287,14.273,0.4639,5
+S8,Sensor Measurement Noise & High-Frequency Chattering Sensitivity,smc,Model-Based SMC,0.0149,0.0121,0.0444,0.0079,0.123,0.057,0.58,0.13,5.4,1100.27,2.141,14.877,0.0,0.0,28.743,182.284,0.3503,2
+S8,Sensor Measurement Noise & High-Frequency Chattering Sensitivity,mb_pid,Nonlinear Model-Based PID,0.0675,0.0447,0.2093,0.011,0.641,0.126,5.03,0.2,5.56,1112.15,2.152,15.519,0.0,0.0,4.0,23.523,0.3568,3
+S8,Sensor Measurement Noise & High-Frequency Chattering Sensitivity,proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.0584,0.0341,0.1773,0.0029,0.874,0.03,3.38,1.13,5.38,1083.92,2.124,14.386,0.0,0.0,2.684,16.12,0.3163,1

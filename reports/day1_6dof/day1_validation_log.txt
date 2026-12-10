@@ -1,0 +1,93 @@
+================================================================================
+AUDIT WORKSPACE & FILE PARSING
+================================================================================
+[OK] Found SDF: ~/Documents/mantrarov_ws/src/bluerov2_gz/models/bluerov2_heavy/model.sdf
+[OK] Found YAML: ~/Documents/mantrarov_ws/src/bluerov2_gz/models/bluerov2_heavy/configs.yaml
+[OK] Found World: ~/Documents/mantrarov_ws/src/bluerov2_gz/worlds/bluerov2_heavy_underwater.world (Buoyancy density: 1000.0)
+[OK] Parameter extraction complete.
+
+================================================================================
+TUGAS 2: PARAMETER VERIFICATION SUMMARY
+================================================================================
+1. Mass base_link: 13.000 kg [Target: 13.0 kg] -> LULUS
+2. Pose inertial (CG in SDF FLU): [0.0, 0.0, 0.011] m [Target: [0, 0, 0.011]] -> LULUS
+3. Inertia tensor about CG: Ixx=0.26, Iyy=0.23, Izz=0.37 kg*m^2 [Target: [0.26, 0.23, 0.37]] -> LULUS
+4. Pose collision (CB in SDF FLU): [0.0, 0.0, 0.06] m [Target: [0, 0, 0.060]] -> LULUS
+5. Collision box size: [0.457, 0.575, 0.051] m -> Volume = 0.0134015 m^3
+   Displaced fluid mass: 13.4015 kg (Density = 1000.0 kg/m^3)
+   Weight W = 127.486 N, Buoyancy B = 131.424 N, Net Buoyancy = +3.938 N (+0.4015 kg)
+6. Added Mass translational: xDotU=0.0, yDotV=0.0, zDotW=0.0 [Target: 0, 0, 0] -> LULUS
+   Added Mass rotational: kDotP=-0.2, mDotQ=-0.2, nDotR=-0.2 [Target: -0.2, -0.2, -0.2] -> LULUS
+7. Linear Damping (SDF): xU=-4.0, yV=-8.0, zW=-12.0, kP=-2.5, mQ=-2.5, nR=-3.0
+   Linear Damping (YAML): xU=-4.0, yV=-8.0, zW=-12.0, kP=-1.0, mQ=-1.0, nR=-1.5
+8. Quadratic Damping (SDF): xUabsU=-58.42, yVabsV=-55.137, zWabsW=-124.818, kPabsP=-10.0, mQabsQ=-10.0, nRabsR=-15.0 -> LULUS
+
+================================================================================
+TUGAS 3: DERIVATION OF 6-DOF EQUATIONS IN FOSSEN NOTATION
+================================================================================
+Coordinate Frame Definition:
+  Center of Gravity r_G (FRD): [ 0.     0.    -0.011] m
+  Center of Buoyancy r_B (FRD): [ 0.    0.   -0.06] m
+  Metacentric distance (z_G - z_B) in FRD: -0.0490 m = -0.0490 m
+  (Note: In FRD, z points DOWN. Since z_B = -0.060 is more negative than z_G = -0.011, CB is HIGHER than CG by 49 mm -> STABLE)
+
+1. Rigid Body Mass Matrix M_RB (about Origin O in FRD):
+[[13.      0.      0.     -0.     -0.143  -0.    ]
+ [ 0.     13.      0.      0.143  -0.      0.    ]
+ [ 0.      0.     13.      0.     -0.     -0.    ]
+ [ 0.      0.143   0.      0.2616  0.      0.    ]
+ [-0.143   0.     -0.      0.      0.2316  0.    ]
+ [-0.      0.      0.      0.      0.      0.37  ]]
+
+2. Added Mass Matrix M_A:
+[[-0.   0.   0.   0.   0.   0. ]
+ [ 0.  -0.   0.   0.   0.   0. ]
+ [ 0.   0.  -0.   0.   0.   0. ]
+ [ 0.   0.   0.   0.2  0.   0. ]
+ [ 0.   0.   0.   0.   0.2  0. ]
+ [ 0.   0.   0.   0.   0.   0.2]]
+
+3. Total Mass Matrix M = M_RB + M_A:
+[[13.      0.      0.      0.     -0.143   0.    ]
+ [ 0.     13.      0.      0.143   0.      0.    ]
+ [ 0.      0.     13.      0.      0.      0.    ]
+ [ 0.      0.143   0.      0.4616  0.      0.    ]
+ [-0.143   0.      0.      0.      0.4316  0.    ]
+ [ 0.      0.      0.      0.      0.      0.57  ]]
+
+================================================================================
+TUGAS 4: MATHEMATICAL AND NUMERICAL PROPERTY CHECKS
+================================================================================
+Check 4.1: Mass Matrix Symmetry ||M - M^T||_inf = 0.00e+00 -> LULUS
+Check 4.2: Mass Matrix Positive Definiteness (Eigenvalues):
+           [13.0016  0.4299 13.0016  0.4599 13.      0.57  ] -> LULUS
+Check 4.3: Coriolis Matrix Skew-Symmetry ||C + C^T||_inf = 0.00e+00 -> LULUS
+           Coriolis Energy Conservation nu^T C(nu) nu = -6.94e-18 J/s -> LULUS
+Check 4.4: Damping Matrix Strict Dissipativity:
+           Dissipation rate P_diss = nu^T D(nu) nu = 4.6132 W (> 0) -> LULUS
+           Damping Matrix Eigenvalues > 0: LULUS
+Check 4.5: Hydrostatic Restoring Vector at Level (eta = 0):
+           g(0) = [-0.          0.          3.93761514  0.          0.          0.        ] N (Pure net heave force = 3.938 N = -(W - B)) -> LULUS
+Check 4.6: Hydrostatic Restoring Moment for +5 deg Roll:
+           Restoring Roll Moment g_4(5 deg) = +0.5650 N*m
+           Reaction Torque (-g_4) = -0.5650 N*m (Opposes roll, restores upright) -> LULUS
+Check 4.7: Zero-Velocity Dynamics:
+           C(0)*0 = [0. 0. 0. 0. 0. 0.] -> LULUS
+           D(0)*0 = [0. 0. 0. 0. 0. 0.] -> LULUS
+
+================================================================================
+NUMERICAL BENCHMARK EVALUATION ON TEST STATE
+================================================================================
+Test Velocity nu:  [ 0.4   0.1  -0.05  0.05  0.02  0.1 ]
+Test Attitude eta: [10m, 5m, 3m, 2deg, -1.5deg, 45deg]
+Thrust Input tau:  [15.  0.  5.  0.  0.  2.] [N, N, N, Nm, Nm, Nm]
+Coriolis Force C(nu)*nu: [-1.437150e-01  5.522140e-01 -3.858530e-02  6.354354e-03  1.030865e-03
+ -3.000000e-05]
+Damping Force D(nu)*nu:  [10.9472    1.35137  -0.912045  0.15      0.054     0.45    ]
+Hydrostatic Force g(eta):[ 0.10307475  0.1373737   3.93386795  0.22617915 -0.16970759  0.        ]
+Resulting Acceleration nu_dot: [ 0.31896549 -0.14838607  0.15513557 -0.78278906  0.37140597  2.71935088] [m/s^2, rad/s^2]
+Kinematic Rate eta_dot:         [ 0.21170464  0.35550761 -0.03599288  0.04736473  0.01649787  0.10067157]
+
+================================================================================
+OVERALL MATHEMATICAL VALIDATION RESULT: ALL 7 CHECKS LULUS
+================================================================================

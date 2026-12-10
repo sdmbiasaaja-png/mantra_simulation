@@ -1,0 +1,52 @@
+# ==============================================================================
+# KONFIGURASI PARAMETER SISTEM KENDALI MANTRA ROV (4 PARADIGMA)
+# ==============================================================================
+
+metadata:
+  platform: BlueROV2 Heavy 6-DOF (MANTRA ROV Mathematical Benchmark)
+  date: 2026-11-13
+  author: Muhammad Syaamil Robbani
+  sample_rate_hz: 50
+  dt_sec: 0.02
+
+1_linear_conventional_pid:
+  source: Chu-Jou Wu (2018) Table 6.1 (Page 56)
+  gains:
+    surge: {'Kp': 3.0, 'Ki': 0.2, 'Kd': 2.5}
+    sway: {'Kp': 3.0, 'Ki': 0.2, 'Kd': 2.5}
+    heave: {'Kp': 3.0, 'Ki': 0.2, 'Kd': 0.5}
+    roll: {'Kp': 4.0, 'Ki': 0.3, 'Kd': 0.5}
+    pitch: {'Kp': 4.0, 'Ki': 0.3, 'Kd': 1.0}
+    yaw: {'Kp': 2.0, 'Ki': 0.1, 'Kd': 0.5}
+  integral_limit: [15.0, 15.0, 15.0, 5.0, 5.0, 5.0]
+
+2_optimal_state_space_lqr:
+  cost_function: J = integral(x^T Q x + u^T R u) dt
+  weights_Q_diag: [80.0, 80.0, 120.0, 50.0, 50.0, 90.0, 10.0, 10.0, 15.0, 5.0, 5.0, 10.0]
+  weights_R_diag: [0.05, 0.05, 0.04, 0.1, 0.1, 0.05]
+  gain_matrix_K_shape: [6, 12]
+  gain_matrix_K_sample_row_heave: [0.0, 0.0, -54.7723, 0.0, 0.0, 0.0, 0.0, 0.0, 51.8959, 0.0, 0.0, 0.0]
+
+3_advanced_sliding_mode_control:
+  sliding_surface: s = e_dot + Lambda * e
+  Lambda_bandwidth_diag: [1.2, 1.2, 1.5, 2.0, 2.0, 1.5]
+  K_switching_gain_diag: [25.0, 25.0, 35.0, 8.0, 8.0, 15.0]
+  phi_boundary_layer: [0.15, 0.15, 0.15, 0.1, 0.1, 0.1]
+
+4_model_based_nonlinear_pid_terbaik:
+  source: Chu-Jou Wu (2018) Bab 6.1.2, Eq 6.11, Table 6.2 (Page 60)
+  control_bandwidth_Lambda: [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+  residual_gains:
+    surge: {'Kp': 1.0, 'Ki': 0.001, 'Kd': 0.0}
+    sway: {'Kp': 1.0, 'Ki': 0.001, 'Kd': 0.0}
+    heave: {'Kp': 1.2, 'Ki': 0.001, 'Kd': 0.0}
+    roll: {'Kp': 0.3, 'Ki': 0.001, 'Kd': 0.3}
+    pitch: {'Kp': 0.3, 'Ki': 0.001, 'Kd': 0.3}
+    yaw: {'Kp': 0.3, 'Ki': 0.001, 'Kd': 0.3}
+  feedforward_models:
+    mass_total_matrix_M_diag: [17.0, 24.2, 26.07, 0.28, 0.28, 0.28]
+    added_mass_MA_diag: [5.5, 12.7, 14.57, 0.12, 0.12, 0.12]
+    linear_damping_DL_diag: [4.03, 6.22, 5.18, 0.07, 0.07, 0.07]
+    quadratic_damping_DQ_diag: [18.18, 21.66, 36.99, 1.55, 1.55, 1.55]
+    net_buoyancy_force_N: 1.9849999999999852
+

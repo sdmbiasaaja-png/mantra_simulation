@@ -1,0 +1,292 @@
+<?xml version="1.0" ?>
+<robot name="assembly" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find assembly_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find assembly_description)/urdf/assembly.trans" />
+<xacro:include filename="$(find assembly_description)/urdf/assembly.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.0009607783869870054 1.0058893562122355 0.020073068775051092" rpy="0 0 0"/>
+    <mass value="19.949829982091263"/>
+    <inertia ixx="0.665397" iyy="0.517217" izz="0.756887" ixy="0.000295" iyz="-0.004087" ixz="-0.000209"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="kiri_depan_luar_1">
+  <inertial>
+    <origin xyz="-1.7839256243601387e-06 -4.92402570850814e-06 -0.027188289400791224" rpy="0 0 0"/>
+    <mass value="0.007957901534315266"/>
+    <inertia ixx="2e-06" iyy="2e-06" izz="4e-06" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.237891 -0.834752 -0.127798" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kiri_depan_luar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.237891 -0.834752 -0.127798" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kiri_depan_luar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="kiri_belakang_luar_1">
+  <inertial>
+    <origin xyz="3.6028460148607167e-07 4.7554912874225863e-07 -0.026858840434038286" rpy="0 0 0"/>
+    <mass value="0.00785428391091076"/>
+    <inertia ixx="2e-06" iyy="2e-06" izz="4e-06" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.237274 -1.174703 -0.1278" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kiri_belakang_luar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.237274 -1.174703 -0.1278" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kiri_belakang_luar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="kanan_belakang_luar_1">
+  <inertial>
+    <origin xyz="-1.4521702232372924e-07 -2.91452226797162e-08 -0.027187791109137882" rpy="0 0 0"/>
+    <mass value="0.007957901834504798"/>
+    <inertia ixx="2e-06" iyy="2e-06" izz="4e-06" ixy="0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.240068 -1.175066 -0.1278" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kanan_belakang_luar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.240068 -1.175066 -0.1278" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kanan_belakang_luar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="kanan_depan_luar_1">
+  <inertial>
+    <origin xyz="-1.4367469557963197e-06 5.763951421711155e-06 -0.026858168351576395" rpy="0 0 0"/>
+    <mass value="0.007854283534684734"/>
+    <inertia ixx="2e-06" iyy="2e-06" izz="4e-06" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.239452 -0.835114 -0.127798" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kanan_depan_luar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.239452 -0.835114 -0.127798" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kanan_depan_luar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="kiri_depan_dalam_1">
+  <inertial>
+    <origin xyz="0.013817739851350097 0.023013791127554417 0.0009338745736778842" rpy="0 0 0"/>
+    <mass value="0.007854243761002485"/>
+    <inertia ixx="3e-06" iyy="3e-06" izz="2e-06" ixy="1e-06" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.103594 -0.798176 -0.031359" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kiri_depan_dalam_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.103594 -0.798176 -0.031359" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kiri_depan_dalam_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="kanan_depan_dalam_1">
+  <inertial>
+    <origin xyz="-0.013430853608336596 0.02326802888213375 -5.204333077685197e-08" rpy="0 0 0"/>
+    <mass value="0.007854283105504603"/>
+    <inertia ixx="3e-06" iyy="3e-06" izz="2e-06" ixy="-1e-06" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.105122 -0.797836 -0.033172" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kanan_depan_dalam_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.105122 -0.797836 -0.033172" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kanan_depan_dalam_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="kanan_belakang_dalam_1">
+  <inertial>
+    <origin xyz="-0.014407645715581327 -0.023057252020394436 -4.904484764076122e-07" rpy="0 0 0"/>
+    <mass value="0.007957899554888327"/>
+    <inertia ixx="3e-06" iyy="3e-06" izz="2e-06" ixy="1e-06" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.103107 -1.250909 -0.033174" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kanan_belakang_dalam_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.103107 -1.250909 -0.033174" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kanan_belakang_dalam_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="kiri_belakang_dalam_1">
+  <inertial>
+    <origin xyz="0.015203468858541874 -0.022539948363246687 2.8949036252126636e-05" rpy="0 0 0"/>
+    <mass value="0.007957852599759192"/>
+    <inertia ixx="3e-06" iyy="3e-06" izz="2e-06" ixy="-1e-06" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.101684 -1.251283 -0.032406" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kiri_belakang_dalam_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.101684 -1.251283 -0.032406" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://assembly_description/meshes/kiri_belakang_dalam_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<!-- Thrusters 5-8 (Vertical Heave / Sumbu Z): Koreksi rotasi 90 derajat (1.5708 rad) agar menghadap vertikal tegak lurus -->
+<joint name="Revolute 25" type="continuous">
+  <origin xyz="0.237891 0.834752 0.127798" rpy="0 1.5708 0"/>
+  <parent link="base_link"/>
+  <child link="kiri_depan_luar_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="Revolute 26" type="continuous">
+  <origin xyz="0.237274 1.174703 0.1278" rpy="0 1.5708 0"/>
+  <parent link="base_link"/>
+  <child link="kiri_belakang_luar_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="Revolute 27" type="continuous">
+  <origin xyz="-0.240068 1.175066 0.1278" rpy="0 1.5708 0"/>
+  <parent link="base_link"/>
+  <child link="kanan_belakang_luar_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="Revolute 28" type="continuous">
+  <origin xyz="-0.239452 0.835114 0.127798" rpy="0 1.5708 0"/>
+  <parent link="base_link"/>
+  <child link="kanan_depan_luar_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="Revolute 29" type="continuous">
+  <origin xyz="0.103594 0.798176 0.031359" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="kiri_depan_dalam_1"/>
+  <axis xyz="0.51444 0.856822 0.034758"/>
+</joint>
+
+<joint name="Revolute 30" type="continuous">
+  <origin xyz="-0.105122 0.797836 0.033172" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="kanan_depan_dalam_1"/>
+  <axis xyz="-0.5 0.866025 5e-06"/>
+</joint>
+
+<joint name="Revolute 31" type="continuous">
+  <origin xyz="-0.103107 1.250909 0.033174" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="kanan_belakang_dalam_1"/>
+  <axis xyz="-0.529919 -0.848048 -2e-06"/>
+</joint>
+
+<joint name="Revolute 32" type="continuous">
+  <origin xyz="0.101684 1.251283 0.032406" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="kiri_belakang_dalam_1"/>
+  <axis xyz="0.559202 -0.829031 0.00107"/>
+</joint>
+
+<!-- ===================================================================== -->
+<!-- [NEW FEATURE: 3D DIVE-UNDER] 3D Acoustic Sensor Links (FLS & MBES)    -->
+<!-- ===================================================================== -->
+<!-- 3D Forward-Looking Sonar (FLS): Mounted at bow pointing forward -->
+<link name="fls_3d_link">
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.08 0.12 0.06"/>
+    </geometry>
+    <material name="fls_material">
+      <color rgba="0.0 0.85 0.95 0.8"/>
+    </material>
+  </visual>
+</link>
+<joint name="fls_3d_joint" type="fixed">
+  <origin xyz="0.28 0.0 0.0" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="fls_3d_link"/>
+</joint>
+
+<!-- Multibeam Echosounder (MBES): Mounted on bottom hull pointing down -->
+<link name="mbes_link">
+  <visual>
+    <origin xyz="0 0 0" rpy="0 1.570796 0"/>
+    <geometry>
+      <cylinder radius="0.04" length="0.14"/>
+    </geometry>
+    <material name="mbes_material">
+      <color rgba="0.1 0.85 0.45 0.8"/>
+    </material>
+  </visual>
+</link>
+<joint name="mbes_joint" type="fixed">
+  <origin xyz="0.0 0.0 -0.18" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="mbes_link"/>
+</joint>
+
+</robot>

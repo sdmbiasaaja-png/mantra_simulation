@@ -1,0 +1,7 @@
+Kontroler_ID,Nama_Kontroler,M1a_SurgeCalm_Track_m,M1b_SurgeSadeng_Track_m,M1b_SurgeSadeng_Hold_m,M1b_PeakPitch_deg,M2a_HeaveCalm_Track_m,M2a_Peak_tauZ_N,M2b_HeaveSadeng_Track_m,M2b_HeaveSadeng_OS_pct,M3a_YawCalm_Track_deg,M3b_YawSadeng_Track_deg,M3b_PosDrift_RMSE_m,M4_Combined_Track_m,M4_Combined_Hold_m,S5_6DOF_Step_RMSE_m,S6_Helix_3D_RMSE_m,S6_Helix_Yaw_RMSE_deg,Rerata_RMSE_Manuver_Posisi_m,Rerata_Slew_Manuver_Sadeng_Ns
+pid,Conventional 6-DOF PID,0.2604,0.2098,0.0576,0.7,0.2351,26.49,0.2287,6.12,1.031,1.02,0.0513,0.1772,0.0593,0.3334,0.1939,2.93,0.2341,1.335
+lqr,Standard 12-State LQR,0.6361,0.4699,0.1271,19.03,0.5084,15.78,0.509,0.55,2.016,1.837,0.2055,0.405,0.2114,0.6311,0.7898,7.014,0.5642,0.772
+lqri,18-State LQR-I,0.3539,0.2995,0.1598,13.82,0.2852,23.14,0.2795,15.4,1.472,1.223,0.0566,0.2709,0.1102,0.4526,0.2465,2.777,0.3126,1.116
+smc,Model-Based SMC,0.0019,0.0164,0.0057,0.01,0.0014,29.5,0.0014,0.0,0.005,0.081,0.01,0.0227,0.0093,0.0402,0.0367,0.376,0.0173,2.686
+mb_pid,Nonlinear Model-Based PID,0.0118,0.0526,0.02,0.33,0.0081,29.82,0.0081,0.0,0.09,0.933,0.053,0.1048,0.0329,0.091,0.1311,4.448,0.0582,1.875
+proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.0234,0.0802,0.0381,2.57,0.021,29.47,0.0164,0.59,0.103,0.863,0.0514,0.1124,0.0516,0.0972,0.1816,2.681,0.076,1.716

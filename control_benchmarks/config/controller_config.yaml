@@ -1,0 +1,101 @@
+# ==============================================================================
+# 6-DOF CONTROLLER BENCHMARK TUNING CONFIGURATION (NORMALIZED & HARMONIZED)
+# Calibrated strictly on Calibration Scenario S0 and frozen for S1-S9 testing.
+# Authoritative plant parameters follow Chu-Jou Wu (Flinders University, 2018).
+# ==============================================================================
+
+benchmark_metadata:
+  plant: "BlueROV2 Heavy 6-DOF Fossen Mathematical Model"
+  source_of_truth: "Chu-Jou Wu (2018) Table 5.1-5.3 & Eq 4.62"
+  timestep_dt: 0.02
+  thrust_limits: [-40.0, 40.0]
+  actuator_tau_m: 0.05
+  actuator_designation: "assumed actuator model"
+  frozen: true
+  benchmark_current_standard: "UNMEASURED CURRENT (Fair blind disturbance)"
+
+# Physical Scaling Normalization Bounds (Bryson's Rule)
+physical_scaling_bounds:
+  position_bounds_m: [1.0, 1.0, 1.0]
+  attitude_bounds_rad: [0.2618, 0.2618, 0.7854]  # [15 deg, 15 deg, 45 deg]
+  linear_velocity_bounds_m_s: [1.0, 0.5, 0.5]
+  angular_velocity_bounds_rad_s: [0.5, 0.5, 0.5]
+  integral_error_bounds_pos_att: [5.0, 5.0, 5.0, 1.0, 1.0, 1.0]
+  generalized_force_capacity_N: [113.1, 113.1, 160.0]
+  generalized_moment_capacity_Nm: [34.9, 19.2, 30.2]
+
+# ------------------------------------------------------------------------------
+# CONTROLLER 1: CONVENTIONAL 6-DOF PID (DECOUPLED SISO)
+# ------------------------------------------------------------------------------
+controller_1_pid:
+  description: "Linear Decoupled SISO PID (no feedforward, no gravity comp)"
+  kp: [40.0, 40.0, 60.0, 8.0, 8.0, 15.0]
+  ki: [2.0, 2.0, 5.0, 0.5, 0.5, 1.0]
+  kd: [25.0, 25.0, 35.0, 4.0, 4.0, 8.0]
+  i_limit: [30.0, 30.0, 40.0, 5.0, 5.0, 10.0]
+  anti_windup_tracking_time_constant_tt: 1.0
+
+# ------------------------------------------------------------------------------
+# CONTROLLER 2: STANDARD LQR (12-STATE MIMO, NORMALIZED)
+# ------------------------------------------------------------------------------
+controller_2_lqr:
+  description: "Standard MIMO LQR (hover equilibrium linearization, no integral)"
+  state_dimension: 12
+  input_dimension: 6
+  q_diag: [100.0, 100.0, 150.0, 30.0, 30.0, 60.0,
+            15.0,  15.0,  25.0,  5.0,  5.0,  10.0]
+  r_diag: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  equilibrium_trim: true
+
+# ------------------------------------------------------------------------------
+# CONTROLLER 3: LQR WITH INTEGRAL ACTION (LQR-I, 18-STATE MIMO, NORMALIZED)
+# ------------------------------------------------------------------------------
+controller_3_lqri:
+  description: "18-State MIMO LQR with Integral Augmentation (CARE solved)"
+  state_dimension: 18
+  input_dimension: 6
+  q_diag: [
+    100.0, 100.0, 180.0, 30.0, 30.0, 60.0,   # e_b
+     40.0,  40.0,  80.0, 10.0, 10.0, 20.0,   # z (integral state)
+     15.0,  15.0,  25.0,  5.0,  5.0,  10.0    # tilde_nu
+  ]
+  r_diag: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  z_limit: [20.0, 20.0, 30.0, 5.0, 5.0, 10.0]
+  anti_windup_tracking_time_constant_tt: 1.0
+
+# ------------------------------------------------------------------------------
+# CONTROLLER 4: SLIDING MODE CONTROL (SMC)
+# ------------------------------------------------------------------------------
+controller_4_smc:
+  description: "Model-Based 6-DOF SMC with continuous boundary layer sat(s/phi)"
+  lambda_diag: [1.5, 1.5, 2.0, 1.2, 1.2, 1.5]
+  k_smc_diag: [15.0, 15.0, 25.0, 3.0, 3.0, 8.0]
+  phi_boundary_diag: [0.10, 0.10, 0.10, 0.08, 0.08, 0.10]
+
+# ------------------------------------------------------------------------------
+# CONTROLLER 5: NONLINEAR MODEL-BASED PID (WU 2018)
+# ------------------------------------------------------------------------------
+controller_5_model_based_pid:
+  description: "Nonlinear Model-Based PID with virtual reference (Wu 2018 Sec 6.2)"
+  lambda_diag: [1.2, 1.2, 1.8, 1.0, 1.0, 1.2]
+  kd_diag: [20.0, 20.0, 30.0, 3.5, 3.5, 7.0]
+  ki_diag: [1.5, 1.5, 3.0, 0.4, 0.4, 0.8]
+  i_limit: [20.0, 20.0, 30.0, 5.0, 5.0, 8.0]
+  anti_windup_tracking_time_constant_tt: 1.0
+
+# ------------------------------------------------------------------------------
+# CONTROLLER 6: PROPOSED FOSSEN FEEDFORWARD + LQR-I FEEDBACK
+# ------------------------------------------------------------------------------
+controller_6_proposed_ff_lqri:
+  description: "Proposed Fossen Desired Feedforward + MIMO LQR-I Feedback"
+  feedforward: "Inverse Dynamics tau_FF(nu_d, nu_r_d, eta_d)"
+  feedback: "18-State MIMO LQR-I"
+  q_diag: [
+    120.0, 120.0, 200.0, 35.0, 35.0, 70.0,   # e_b
+     50.0,  50.0,  100.0, 10.0, 10.0, 25.0,   # z (integral state)
+     18.0,  18.0,  28.0,  6.0,  6.0,  12.0    # tilde_nu
+  ]
+  r_diag: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  z_limit: [20.0, 20.0, 30.0, 5.0, 5.0, 10.0]
+  anti_windup_tracking_time_constant_tt: 1.0
+  enable_current_feedforward: false  # Strict unmeasured current for benchmark fairness

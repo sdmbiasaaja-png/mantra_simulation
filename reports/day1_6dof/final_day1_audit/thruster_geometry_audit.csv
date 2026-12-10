@@ -1,0 +1,10 @@
+thruster_id,joint_name,link_name,frame,pos_x_m,pos_y_m,pos_z_m,roll_rad,pitch_rad,yaw_rad,axis_x,axis_y,axis_z,thrust_coeff,prop_diam_m,fluid_density,use_angvel_cmd,ardusub_channel,servo_min,servo_max,multiplier,offset,function_role
+1,thruster1_joint,thruster1,FLU,0.140,-0.092,0.000,-1.571,1.571,-0.785,0.0,0.0,-1.0,0.020,0.100,1000.0,False,0,1100,1900,250,-0.5,Forward-Right Vectored Horizontal Thruster (CW)
+2,thruster2_joint,thruster2,FLU,0.140,0.092,0.000,-1.571,1.571,-2.356,0.0,0.0,-1.0,0.020,0.100,1000.0,False,1,1100,1900,250,-0.5,Forward-Left Vectored Horizontal Thruster (CW)
+3,thruster3_joint,thruster3,FLU,-0.140,-0.092,0.000,-1.571,1.571,0.785,0.0,0.0,-1.0,-0.020,0.100,1000.0,False,2,1100,1900,250,-0.5,Aft-Right Vectored Horizontal Thruster (CCW)
+4,thruster4_joint,thruster4,FLU,-0.140,0.092,0.000,-1.571,1.571,2.356,0.0,0.0,-1.0,-0.020,0.100,1000.0,False,3,1100,1900,250,-0.5,Aft-Left Vectored Horizontal Thruster (CCW)
+5,thruster5_joint,thruster5,FLU,0.118,-0.215,0.064,0.000,0.000,0.000,0.0,0.0,-1.0,0.020,0.100,1000.0,False,4,1100,1900,250,-0.5,Forward-Right Vertical Thruster (CW)
+6,thruster6_joint,thruster6,FLU,0.118,0.215,0.064,0.000,0.000,0.000,0.0,0.0,-1.0,-0.020,0.100,1000.0,False,5,1100,1900,250,-0.5,Forward-Left Vertical Thruster (CCW)
+7,thruster7_joint,thruster7,FLU,-0.118,-0.215,0.064,0.000,0.000,0.000,0.0,0.0,-1.0,-0.020,0.100,1000.0,False,6,1100,1900,250,-0.5,Aft-Right Vertical Thruster (CCW)
+8,thruster8_joint,thruster8,FLU,-0.118,0.215,0.064,0.000,0.000,0.000,0.0,0.0,-1.0,0.020,0.100,1000.0,False,7,1100,1900,250,-0.5,Aft-Left Vertical Thruster (CW)
+

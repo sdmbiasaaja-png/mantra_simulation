@@ -1,0 +1,7 @@
+Kontroler_ID,Nama_Kontroler,H0a_PureCalm_Hover_10_30s_m,H0b_PureSadeng_Trans_0_10s_m,H0b_PureSadeng_Hover_10_30s_m,S1_Calm_Trans_0_10s_m,S1_Calm_Hover_10_30s_m,S2_Tether_Hover_10_30s_m,S3_Sadeng_Trans_0_10s_m,S3_Sadeng_Hover_10_30s_m,S3_Sadeng_SSE_m,S4_Gelombang_Hover_10_30s_m,S7_Mismatch_Hover_10_30s_m,S8_Noise_Hover_10_30s_m,S8_Noise_Slew_Hover_10_30s_Ns,S9_MC_Hover_10_30s_Mean_m,S9_MC_Hover_10_30s_P95_m,S9_MC_Lulus_pct
+pid,Conventional 6-DOF PID,0.0085,0.0501,0.0246,0.3135,0.0471,0.2484,0.2606,0.0575,0.0352,0.0554,0.095,0.0572,3.286,0.068,0.0984,100.0
+lqr,Standard 12-State LQR,0.0,0.1641,0.2049,0.6716,0.0073,1.896,0.5744,0.2072,0.2051,0.2081,1.8876,0.2071,1.141,0.7314,1.3917,21.7
+lqri,18-State LQR-I,0.0,0.0458,0.0018,0.4449,0.0807,0.0757,0.3998,0.0633,0.0006,0.062,0.1254,0.0623,1.967,0.0986,0.1562,100.0
+smc,Model-Based SMC,0.0,0.0088,0.0093,0.006,0.0,0.0817,0.0217,0.0093,0.0093,0.0094,0.046,0.0093,28.784,0.0203,0.0359,100.0
+mb_pid,Nonlinear Model-Based PID,0.0004,0.0513,0.0281,0.0322,0.0056,0.2603,0.1125,0.0227,0.0121,0.0214,0.102,0.0225,3.133,0.0498,0.0909,100.0
+proposed_ff_lqri,Proposed Fossen FF + LQR-I,0.0,0.0417,0.0015,0.0442,0.0078,0.0267,0.0968,0.0179,0.0001,0.0249,0.1024,0.0189,2.09,0.0281,0.0602,100.0

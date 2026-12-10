@@ -1,0 +1,231 @@
+# ==============================================================================
+# BLUE ROV2 HEAVY 6-DOF BENCHMARK EXPERIMENTAL PROTOCOL (S1 - S9)
+# Authoritative Source of Truth: Chu-Jou Wu (Flinders University, 2018)
+# Status: FROZEN & AUDITED (Ready for execution upon user sign-off)
+# ==============================================================================
+
+benchmark_global_parameters:
+  vehicle: "BlueROV2 Heavy (8-Thruster Vectored O-configuration)"
+  mathematical_plant: "Nonlinear 6-DOF Fossen Marine Craft Dynamics"
+  timestep_dt_s: 0.02
+  sampling_frequency_hz: 50.0
+  actuator_model: "Assumed 1st-order low-pass filter + hard clamping"
+  actuator_tau_m_s: 0.05
+  actuator_cutoff_frequency_hz: 3.1831
+  thruster_limits_per_channel_N: [-40.0, 40.0]
+  thruster_count: 8
+  controllers:
+    - id: "pid"
+      name: "Conventional 6-DOF PID (Decoupled SISO)"
+    - id: "lqr"
+      name: "Standard 12-State LQR (Equilibrium Linearized)"
+    - id: "lqri"
+      name: "18-State MIMO LQR with Integral Action (LQR-I)"
+    - id: "smc"
+      name: "Model-Based 6-DOF Sliding Mode Control (Boundary Layer)"
+    - id: "mb_pid"
+      name: "Nonlinear Model-Based PID (Wu 2018 Virtual Reference)"
+    - id: "proposed_ff_lqri"
+      name: "Proposed Fossen Feedforward + LQR-I Feedback"
+  current_knowledge_standard: "UNMEASURED CURRENT (Blind disturbance fairness guarantee)"
+
+scenarios:
+  # ----------------------------------------------------------------------------
+  # SCENARIO S1: Station Keeping / Hovering in Calm Water (Baseline Regulation)
+  # ----------------------------------------------------------------------------
+  S1:
+    title: "Station Keeping / Hovering in Calm Water"
+    objective: "Establish baseline regulation, trim compensation (+2N buoyancy holding), and smooth settling without disturbance"
+    duration_s: 30.0
+    initial_condition:
+      eta_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      nu_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    target_reference:
+      mode: "smooth_step"
+      t_start: 0.5
+      duration: 6.0
+      eta_target: [2.0, 1.5, 2.5, 0.0, 0.0, 0.5236]  # [x=2m, y=1.5m, z=2.5m, yaw=30deg]
+    environmental_current:
+      scenario_id: "C0"
+      velocity_m_s: 0.0
+      direction_deg: 0.0
+      profile: "Zero current (Calm water)"
+    external_wrench_disturbance:
+      tau_dist: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    parameter_perturbation:
+      mass_perturbation_pct: 0.0
+      damping_perturbation_pct: 0.0
+
+  # ----------------------------------------------------------------------------
+  # SCENARIO S2: Station Keeping under Constant Body Wrench Disturbance
+  # ----------------------------------------------------------------------------
+  S2:
+    title: "Station Keeping under Constant Body Disturbance Wrench"
+    objective: "Verify integral action and steady-state error rejection against unmodelled constant tether pull / payload forces"
+    duration_s: 30.0
+    initial_condition:
+      eta_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      nu_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    target_reference:
+      mode: "smooth_step"
+      t_start: 0.5
+      duration: 6.0
+      eta_target: [2.0, 1.5, 2.5, 0.0, 0.0, 0.5236]
+    environmental_current:
+      scenario_id: "C0"
+      velocity_m_s: 0.0
+      direction_deg: 0.0
+    external_wrench_disturbance:
+      tau_dist: [15.0, -10.0, 8.0, 1.0, -1.0, 2.0]  # [X=15N, Y=-10N, Z=8N, K=1Nm, M=-1Nm, N=2Nm]
+
+  # ----------------------------------------------------------------------------
+  # SCENARIO S3: Station Keeping under Constant Ocean Current (Nominal Benchmark)
+  # ----------------------------------------------------------------------------
+  S3:
+    title: "Station Keeping under Constant Ocean Current (Nominal Benchmark)"
+    objective: "Benchmark hydrodynamic drag rejection under 0.25 m/s current at 45 deg relative to inertial NED"
+    duration_s: 30.0
+    initial_condition:
+      eta_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      nu_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    target_reference:
+      mode: "smooth_step"
+      t_start: 0.5
+      duration: 6.0
+      eta_target: [2.0, 1.5, 2.5, 0.0, 0.0, 0.5236]
+    environmental_current:
+      scenario_id: "C1"
+      velocity_m_s: 0.25
+      direction_deg: 45.0
+      profile: "Constant horizontal current: v_c^n = [0.1768, 0.1768, 0.0] m/s"
+
+  # ----------------------------------------------------------------------------
+  # SCENARIO S4: Station Keeping under Dynamic Fluctuating Current
+  # ----------------------------------------------------------------------------
+  S4:
+    title: "Station Keeping under Dynamic Fluctuating Current (Wave-Induced Drift)"
+    objective: "Evaluate dynamic disturbance attenuation against fluctuating current with sinusoidal pulsation (+-10%)"
+    duration_s: 40.0
+    initial_condition:
+      eta_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      nu_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    target_reference:
+      mode: "smooth_step"
+      t_start: 0.5
+      duration: 6.0
+      eta_target: [2.0, 1.5, 2.5, 0.0, 0.0, 0.5236]
+    environmental_current:
+      scenario_id: "C2"
+      velocity_base_m_s: 0.25
+      amplitude_m_s: 0.025
+      frequency_hz: 0.05
+      direction_deg: 45.0
+      profile: "V_c(t) = 0.25 + 0.025*sin(2*pi*0.05*t) m/s"
+
+  # ----------------------------------------------------------------------------
+  # SCENARIO S5: 6-DOF Multi-Axis Step Response & Coupling Benchmark
+  # ----------------------------------------------------------------------------
+  S5:
+    title: "6-DOF Multi-Axis Simultaneous Step Response"
+    objective: "Benchmark multi-axis cross-coupling, rise time, overshoot, and anti-windup clamping under large multi-DOF step"
+    duration_s: 30.0
+    initial_condition:
+      eta_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      nu_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    target_reference:
+      mode: "smooth_step"
+      t_start: 1.0
+      duration: 6.0
+      eta_target: [3.0, 2.0, 4.0, 0.1745, 0.0873, 0.7854]  # [x=3m, y=2m, z=4m, roll=10deg, pitch=5deg, yaw=45deg]
+    environmental_current:
+      scenario_id: "C1"
+      velocity_m_s: 0.25
+      direction_deg: 45.0
+
+  # ----------------------------------------------------------------------------
+  # SCENARIO S6: Continuous 3D Trajectory Tracking (Helical 6-DOF Path)
+  # ----------------------------------------------------------------------------
+  S6:
+    title: "Continuous 3D Helical Trajectory Tracking"
+    objective: "Evaluate velocity/acceleration feedforward tracking fidelity and cornering lag along continuous 3D path"
+    duration_s: 40.0
+    initial_condition:
+      eta_0: [2.0, 0.0, 1.0, 0.0, 0.0, 1.5708]
+      nu_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    target_reference:
+      mode: "circular"
+      radius_m: 2.0
+      depth_start_m: 1.0
+      depth_velocity_m_s: 0.05
+      period_s: 20.0
+    environmental_current:
+      scenario_id: "C1"
+      velocity_m_s: 0.25
+      direction_deg: 45.0
+
+  # ----------------------------------------------------------------------------
+  # SCENARIO S7: Parameter Uncertainty & Hydrodynamic Mismatch Benchmark
+  # ----------------------------------------------------------------------------
+  S7:
+    title: "Parameter Uncertainty & Hydrodynamic Model Mismatch"
+    objective: "Evaluate robust stability when true physical plant has +20% mass/added mass and -20% damping mismatch against controller model"
+    duration_s: 30.0
+    initial_condition:
+      eta_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      nu_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    target_reference:
+      mode: "smooth_step"
+      t_start: 0.5
+      duration: 6.0
+      eta_target: [2.0, 1.5, 2.5, 0.0, 0.0, 0.5236]
+    environmental_current:
+      scenario_id: "C1"
+      velocity_m_s: 0.25
+      direction_deg: 45.0
+    parameter_perturbation:
+      mass_perturbation_pct: 20.0
+      added_mass_perturbation_pct: 20.0
+      linear_damping_perturbation_pct: -20.0
+      nonlinear_damping_perturbation_pct: -20.0
+
+  # ----------------------------------------------------------------------------
+  # SCENARIO S8: Sensor Measurement Noise & Chattering Amplification Benchmark
+  # ----------------------------------------------------------------------------
+  S8:
+    title: "Sensor Measurement Noise & High-Frequency Chattering Sensitivity"
+    objective: "Assess high-frequency noise transmission to thrusters and chattering amplification"
+    duration_s: 30.0
+    initial_condition:
+      eta_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      nu_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    target_reference:
+      mode: "smooth_step"
+      t_start: 0.5
+      duration: 6.0
+      eta_target: [2.0, 1.5, 2.5, 0.0, 0.0, 0.5236]
+    environmental_current:
+      scenario_id: "C1"
+      velocity_m_s: 0.25
+      direction_deg: 45.0
+    measurement_noise:
+      position_sigma_m: 0.010
+      attitude_sigma_rad: 0.0035  # ~0.2 deg
+      velocity_sigma_m_s: 0.005
+      angular_velocity_sigma_rad_s: 0.0009  # ~0.05 deg/s
+      random_seed: 42
+
+  # ----------------------------------------------------------------------------
+  # SCENARIO S9: Comprehensive Monte Carlo Robustness Benchmark (60 Runs)
+  # ----------------------------------------------------------------------------
+  S9:
+    title: "Comprehensive Monte Carlo Statistical Robustness Suite (60 Runs)"
+    objective: "Deliver statistical significance (p-values, boxplots, variance) over randomized currents, parameter variations, and noise"
+    runs_per_controller: 60
+    duration_per_run_s: 20.0
+    randomization_ranges:
+      current_velocity_m_s: [0.10, 0.40]
+      current_direction_deg: [0.0, 360.0]
+      mass_variation_pct: [-15.0, 15.0]
+      damping_variation_pct: [-25.0, 25.0]
+      target_jitter_m: [-0.2, 0.2]
+      random_seed_base: 1000

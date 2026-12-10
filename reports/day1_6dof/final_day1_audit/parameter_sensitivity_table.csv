@@ -1,0 +1,8 @@
+parameter_name,nominal_value,unit,variation_range,output_metric,nominal_metric,metric_at_minus_20pct,metric_at_plus_20pct,normalized_sensitivity_S
+Net Buoyancy (B-W),3.9376,N,"[-20%, +20%]",Heave Terminal Velocity,0.1359 m/s,0.1179,0.1523,+0.6334
+Heave Quad Drag D_w|w|,124.8180,N/(m/s)^2,"[-20%, +20%]",Heave Terminal Velocity,0.1359 m/s,0.1474,0.1270,-0.3757
+Heave Lin Drag D_w,12.0000,N/(m/s),"[-20%, +20%]",Heave Terminal Velocity,0.1359 m/s,0.1433,0.1291,-0.2614
+Surge Thrust X_thrust,20.0000,N,"[-20%, +20%]",Surge Steady Velocity,0.5519 m/s,0.4902,0.6076,+0.5319
+Surge Quad Drag D_u|u|,58.4200,N/(m/s)^2,"[-20%, +20%]",Surge Steady Velocity,0.5519 m/s,0.6128,0.5064,-0.4821
+Roll Restoring Stiffness K_phi,6.4831,N.m/rad,"[-20%, +20%]",Roll Natural Frequency,3.7542 rad/s,3.3578,4.1125,+0.5025
+"Total Roll Inertia I_xx,tot",0.4600,kg.m^2,"[-20%, +20%]",Roll Natural Frequency,3.7542 rad/s,4.1973,3.4271,-0.5129

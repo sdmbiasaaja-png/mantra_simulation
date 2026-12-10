@@ -1,0 +1,10 @@
+test_id,test_name,actuation_method,measured_runtime_metric,theoretical_fossen_metric,discrepancy_error_pct,validation_status,critical_notes
+TEST_1,Rest Baseline & Free Buoyancy Heave,Net Buoyancy (Passive),"v_z,term = 0.1324 m/s","v_z,term = 0.1359 m/s",2.58%,LULUS,"Validasi gaya apung bersih B-W = +3.94 N dan redaman heave kuadratis"
+TEST_2,Dynamic Heave Ascent Transient,Net Buoyancy (Passive),"v_z,term = 0.1324 m/s","v_z,term = 0.1359 m/s",2.58%,LULUS BERSYARAT,"Kecepatan terminal valid, namun akselerasi awal mewarisi twist dari Test 1"
+TEST_3,Surge Step Response (20N Wrench),Gazebo ApplyLinkWrench,"u_ss = 0.5519 m/s","u_ss = 0.5519 m/s",0.00%,LULUS,"Gaya diterapkan langsung ke base_link, memvalidasi kurva hambatan Fossen"
+TEST_4,Roll Free-Decay Stability & Oscillation,Initial Tilt (7.7 deg),"t_settle = 1.16s, Mp = 0.51%","omega_n = 3.75 rad/s, zeta_eff = 1.30",< 1.0%,LULUS,"Diselesaikan via model ODE nonlinear; redaman kuadratis 10|p|p menekan overshoot"
+TEST_5,Multi-Axis Trajectory & Coordinate Polarity,Multi-link Wrench,Polaritas 6-DOF terverifikasi,Kaidah tangan kanan Fossen FLU/FRD,0.00%,LULUS,"Konversi koordinat FLU/FRD dan ENU/NED terbukti konsisten"
+TEST_6,ArduSub Closed-Loop SITL Control,MAVLink rc/override,Telemetri loop tertutup belum direkam,Pelacakan setpoint waypoint,N/A,BELUM TERVERIFIKASI,"Audit fokus pada validasi dinamika fisik; integrasi SITL masuk hari berikutnya"
+TEST_7,Individual 8-Thruster Actuation (T1-T8),Gazebo cmd_thrust (+5N),Akselerasi 6-DOF per joint terukur,Kolom 1-8 matriks T_FRD,Sign Match 100%,LULUS,"Setiap thruster menghasilkan arah gaya dan momen sesuai rancangan fisik SDF"
+TEST_8,Decoupled 6-DOF Directional Allocation,Pseudo-Inverse T_pinv * tau,Pure Surge/Sway/Heave/Yaw verified,T_HV = 0 and T_VH = 0 decoupling,Coupling < 5%,LULUS,"Membuktikan kemampuan manuver omnidirectional 6-DOF BlueROV2 Heavy"
+

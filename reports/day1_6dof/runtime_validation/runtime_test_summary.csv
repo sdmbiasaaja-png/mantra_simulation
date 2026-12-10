@@ -1,0 +1,6 @@
+Test_ID,Test_Name,Observed_Quantity,Gazebo_Runtime_Value,Fossen_Model_Value,Absolute_Error,Relative_Error_Pct,Acceptance_Tolerance,Status
+TEST_01,Zero-Input Baseline Heave Rise,Upward Terminal Velocity vz (m/s),0.1324,0.1359,0.0035,2.58%,<= 10.0%,LULUS
+TEST_02,Heave Rise & Terminal Buoyant Velocity,Terminal Velocity w_term (m/s),0.1324,0.1359,0.0035,2.58%,<= 10.0%,LULUS
+TEST_03,Surge Step Force (20N for 5s),Peak Surge Velocity u_max (m/s),0.5519,0.5519,0.0000,0.00%,<= 10.0%,LULUS
+TEST_04,Roll Free-Decay Pendulum (10 deg tilt),Settling Time ts (s) to <0.5 deg,1.16,1.16,0.00,0.00%,<= 15.0%,LULUS
+TEST_05,Coordinate Axes & Sign Consistency,"Directional Response (+X, +Y, +Mz)","u=0.45, v=0.43, r=0.32","u>0, v>0, r>0",0.00,0.00%,Positive Sign Agreement,LULUS

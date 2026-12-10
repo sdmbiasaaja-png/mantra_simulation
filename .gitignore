@@ -1,0 +1,107 @@
+# ==============================================================================
+# .gitignore — Workspace MANTRA ROV (BlueROV2 Heavy 6-DOF Control & Digital Twin)
+# ROS 2 Humble + Gazebo Sim Harmonic + ArduSub SITL + MOOS-IvP
+# ==============================================================================
+
+# 1. ROS 2 / C++ / CMake Build & Install Artifacts
+build/
+install/
+log/
+build_*/
+install_*/
+log_*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.o
+*.so
+*.a
+
+# 2. External Vendor Repositories (Managed via mantra_deps.repos + vcstool)
+src/ardupilot_gazebo/
+src/orb_slam_2_ros/
+src/mavlink/
+src/mavros/
+
+# 3. Security, Secrets, Keys & Local Credentials (NEVER COMMIT)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*credentials*.json
+*secret*.json
+*secret*.yaml
+*token*.txt
+
+# 4. ArduSub SITL, Gazebo, MOOS-IvP & ROS 2 Bag Runtime Logs
+logs/
+*.BIN
+*.bin
+*.tlog
+*.tlog.raw
+*.log
+eeprom.bin
+mav.parm
+terrain/
+QGroundControl/
+MOOSLog_*/
+missions/MOOSLog_*/
+missions/.LastOpenedMOOSLogDirectory
+missions/dump.txt
+*.alog
+*.slog
+*.ylog
+*.bag
+*.db3
+*.mcap
+
+# 5. Python Virtual Environments, Bytecode & Test Caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 6. Raw Screen Recordings, Heavy Archives & Office Slide Exports
+*.webm
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.zip
+*.tar.gz
+*.7z
+docs/referensi_jurnal/
+docs/materi_presentasi/
+docs/manuscript_sadeng/overleaf_bundle/
+docs/manuscript_sadeng/*_Preview.pdf
+docs/README_Archive.pdf
+docs/*.docx
+reports/*.pptx
+
+# 7. Massive Raw 100Hz Benchmark Sweep CSVs (Summaries & S0/S1 Regression Sets Kept)
+control_benchmarks/data/hovering_phase1/H0*.csv
+control_benchmarks/data/maneuver_phase2/M*.csv
+control_benchmarks/data/maneuver_phase2/S*.csv
+control_benchmarks/data/six_controllers_full/S[1-8]_*.csv
+
+# 8. Editor Backups, Temporary Files & OS Metadata
+*.bak
+*.bak[0-9]*
+*_backup.py
+*.save
+*.swp
+*.tmp
+*~
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

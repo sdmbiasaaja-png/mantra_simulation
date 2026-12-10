@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="giant_blue_whale">
+    <static>false</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="whale_body">
+      <kinematic>true</kinematic>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>45000.0</mass>
+        <inertia>
+          <ixx>150000.0</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+          <iyy>400000.0</iyy><iyz>0.0</iyz>
+          <izz>400000.0</izz>
+        </inertia>
+      </inertial>
+      <collision name="whale_collision">
+        <geometry>
+          <mesh>
+            <uri>model://giant_blue_whale/meshes/blue_whale.dae</uri>
+            <scale>1.0 1.0 1.0</scale>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="whale_visual">
+        <geometry>
+          <mesh>
+            <uri>model://giant_blue_whale/meshes/blue_whale.dae</uri>
+            <scale>1.0 1.0 1.0</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

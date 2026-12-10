@@ -1,0 +1,66 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="squidward_moai_house">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="moai_link">
+      <collision name="moai_collision">
+        <geometry>
+          <box><size>1.9 2.0 4.2</size></box>
+        </geometry>
+        <pose>0 0 2.1 0 0 0</pose>
+      </collision>
+      <visual name="moai_visual">
+        <geometry>
+          <mesh>
+            <uri>model://squidward_moai_house/meshes/moai.obj</uri>
+            <scale>1.0 1.0 1.0</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.35 0.55 0.65 1.0</ambient>
+          <diffuse>0.35 0.55 0.65 1.0</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://squidward_moai_house/materials/textures/moai_albedo.png</albedo_map>
+              <roughness>0.8</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <!-- Eyes / Windows (Left and Right) -->
+      <visual name="left_eye_visual">
+        <pose>-0.45 -0.92 2.45 1.5708 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.24</radius><length>0.10</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.25 0.55 0.75 1.0</ambient>
+          <diffuse>0.35 0.65 0.85 1.0</diffuse>
+        </material>
+      </visual>
+      <visual name="right_eye_visual">
+        <pose>0.45 -0.92 2.45 1.5708 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.24</radius><length>0.10</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.25 0.55 0.75 1.0</ambient>
+          <diffuse>0.35 0.65 0.85 1.0</diffuse>
+        </material>
+      </visual>
+      <!-- Door (Mouth Entryway) -->
+      <visual name="mouth_door_visual">
+        <pose>0.0 -0.98 0.75 0 0 0</pose>
+        <geometry>
+          <box><size>0.62 0.16 1.35</size></box>
+        </geometry>
+        <material>
+          <ambient>0.32 0.20 0.14 1.0</ambient>
+          <diffuse>0.42 0.26 0.18 1.0</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

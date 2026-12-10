@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="underwater_reef_cliff">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="base_link">
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>model://underwater_reef_cliff/meshes/FallingRock03_Collider.dae</uri>
+            <scale>2.6 2.6 3.2</scale>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://underwater_reef_cliff/meshes/FallingRock03.dae</uri>
+            <scale>2.6 2.6 3.2</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.8 0.8 0.8 1.0</diffuse>
+          <specular>0.2 0.2 0.2 1.0</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://underwater_reef_cliff/materials/textures/FallingRocks_Albedo.jpg</albedo_map>
+              <normal_map>model://underwater_reef_cliff/materials/textures/FallingRocks_Normal.jpg</normal_map>
+              <roughness_map>model://underwater_reef_cliff/materials/textures/FallingRocks_Roughness.jpg</roughness_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

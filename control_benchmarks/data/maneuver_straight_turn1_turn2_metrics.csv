@@ -1,0 +1,5 @@
+Controller,RMSE_3D_m,Mean_Error_m,Max_Error_m,Chattering_Rate_N_per_s
+Linear PID (Klasik),0.8541,0.7515,1.5000,0.32
+Optimal LQR (Modern),28.0266,23.4287,54.0088,568.31
+Advanced SMC (Lanjut),0.3841,0.2642,1.5000,1768.85
+Model-Based PID (Unggulan),0.9482,0.7582,1.8297,0.57

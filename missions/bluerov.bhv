@@ -1,0 +1,261 @@
+// =======================================================
+// MOOS-IvP Helm Behavior file for BlueROV2
+// Supports: Manual, Autonomous Precision, Autonomous Fast,
+// and Native IvP Obstacle Avoidance (BHV_AvoidObstacleV24).
+// =======================================================
+
+initialize   DEPLOY = false
+initialize   RETURN = false
+initialize   LOITER = false
+initialize   FAST = false
+initialize   AVOID = true
+initialize   DIVE_UNDER_ACTIVE = false
+initialize   MOOS_MANUAL_OVERRIDE = true
+
+initialize   SURVEY_DONE = false
+initialize   GOTO_ACTIVE = false
+
+// -------------------------------------------------------
+// Hierarchical Mode Declarations
+// -------------------------------------------------------
+set MODE = ACTIVE {
+  DEPLOY = true
+  MOOS_MANUAL_OVERRIDE = false
+} INACTIVE
+
+set MODE = RETURNING {
+  MODE = ACTIVE
+  RETURN = true
+}
+
+set MODE = LOITERING {
+  MODE = ACTIVE
+  LOITER = true
+}
+
+set MODE = GOTO {
+  MODE = ACTIVE
+  GOTO_ACTIVE = true
+}
+
+set MODE = STATION_KEEPING {
+  MODE = ACTIVE
+  SURVEY_DONE = true
+  RETURN = false
+  LOITER = false
+  GOTO_ACTIVE = false
+}
+
+set MODE = SURVEYING {
+  MODE = ACTIVE
+  RETURN = false
+  LOITER = false
+  GOTO_ACTIVE = false
+  SURVEY_DONE = false
+}
+
+// -------------------------------------------------------
+// 1. Behavior: Autonomous Survey - PRECISION MODE (0.38 m/s - Anti-Overshoot)
+// Governed for rock-solid stability & Pantai Sadeng current rejection.
+// Completes 1 full loop (repeat=0) and halts/holds at (0,0).
+// -------------------------------------------------------
+Behavior = BHV_Waypoint
+{
+  name       = waypt_survey_precision
+  pwt        = 100
+  condition  = MODE == SURVEYING
+  condition  = FAST == false
+  perpetual  = true
+  updates    = WAYPOINT_SURVEY_UPDATES
+
+  speed          = 0.38
+  capture_line   = true
+  capture_radius = 1.5
+  slip_radius    = 2.5
+  lead           = 2.0
+  lead_damper    = 1.0
+
+  points     = 24,0 : 24,-8 : 0,-8 : 0,0
+  repeat     = 0
+  order      = normal
+  endflag    = SURVEY_DONE = true
+  endflag    = HOLD = true
+  endflag    = HOLD_3D = true
+  endflag    = DEPLOY = false
+  endflag    = MOOS_MANUAL_OVERRIDE = true
+
+  visual_hints = nextpt_color=yellow, nextpt_vertex_size=6
+  visual_hints = edge_color=lawn_green, vertex_color=red, edge_size=2
+}
+
+// -------------------------------------------------------
+// 2. Behavior: Autonomous Survey - FAST MODE (0.45 m/s Governed Max)
+// Completes 1 full loop (repeat=0) and halts/holds at (0,0).
+// -------------------------------------------------------
+Behavior = BHV_Waypoint
+{
+  name       = waypt_survey_fast
+  pwt        = 100
+  condition  = MODE == SURVEYING
+  condition  = FAST == true
+  perpetual  = true
+  updates    = WAYPOINT_SURVEY_UPDATES
+
+  speed          = 0.45
+  capture_line   = true
+  capture_radius = 1.8
+  slip_radius    = 3.0
+  lead           = 2.2
+  lead_damper    = 1.2
+
+  points     = 24,0 : 24,-8 : 0,-8 : 0,0
+  repeat     = 0
+  order      = normal
+  endflag    = SURVEY_DONE = true
+  endflag    = HOLD = true
+  endflag    = HOLD_3D = true
+  endflag    = DEPLOY = false
+  endflag    = MOOS_MANUAL_OVERRIDE = true
+
+  visual_hints = nextpt_color=yellow, nextpt_vertex_size=6
+  visual_hints = edge_color=deep_sky_blue, vertex_color=magenta, edge_size=2
+}
+
+// -------------------------------------------------------
+// 3. Behavior: Native MOOS-IvP Obstacle Avoidance (BHV_AvoidObstacleV24)
+// Multi-objective optimization directly inside IvP Helm (MIT 02-obavoid)!
+// Scaled proportionally for the 24x8m operational arena.
+// -------------------------------------------------------
+Behavior = BHV_AvoidObstacleV24
+{
+  name       = avdobs24_
+  pwt        = 200
+  condition  = DEPLOY = true
+  condition  = AVOID = true
+  condition  = DIVE_UNDER_ACTIVE != true
+  condition  = MOOS_MANUAL_OVERRIDE = false
+  templating = spawn
+  updates    = OBSTACLE_ALERT
+
+  activeflag   = ROV_AVOIDING = true
+  inactiveflag = ROV_AVOIDING = false
+  endflag      = ROV_AVOIDING = false
+
+  holonomic_ok      = true
+  allstop_on_breach = false
+  sidelock_allowed  = true
+  allowable_ttc     = 10
+  pwt_outer_dist    = 6.0
+  pwt_inner_dist    = 2.0
+  min_util_cpa_dist = 0.50
+  max_util_cpa_dist = 1.00
+  completed_dist    = 7.50
+
+  visual_hints = gut_poly_vertex_color = off
+  visual_hints = gut_poly_edge_color   = yellow
+  visual_hints = gut_poly_edge_size    = 2
+  visual_hints = buff_min_fill_color   = gray60
+  visual_hints = buff_min_fill_transparency = 0.35
+  visual_hints = buff_max_fill_color   = gray70
+  visual_hints = buff_max_fill_transparency = 0.20
+  visual_hints = buff_max_edge_color   = cyan
+  visual_hints = buff_max_edge_size    = 1
+}
+
+// -------------------------------------------------------
+// 4. Behavior: Constant Depth Diving (Hold at 3.0m)
+// -------------------------------------------------------
+Behavior = BHV_ConstantDepth
+{
+  name       = const_depth
+  pwt        = 100
+  condition  = DEPLOY = true
+  updates    = CONST_DEPTH_UPDATES
+
+  depth      = 3.0
+  duration   = no-time-limit
+}
+
+// -------------------------------------------------------
+// 5. Behavior: Interactive GoTo Point (Mouse Click)
+// Responsive direct waypoint tracking; automatically switches
+// to 3D Station Keeping (HOLD) once arrival is reached!
+// -------------------------------------------------------
+Behavior = BHV_Waypoint
+{
+  name       = goto_point
+  pwt        = 200
+  condition  = MODE == GOTO
+  updates    = GOTO_UPDATES
+  perpetual  = true
+  endflag    = GOTO_ACTIVE = false
+  endflag    = GOTO_DONE = true
+  endflag    = HOLD = true
+  endflag    = HOLD_3D = true
+  endflag    = DEPLOY = false
+  endflag    = MOOS_MANUAL_OVERRIDE = true
+
+  speed          = 0.70
+  capture_line   = true
+  capture_radius = 1.2
+  slip_radius    = 2.5
+  lead           = 2.5
+  lead_damper    = 1.2
+  points         = 0,0
+
+  visual_hints = nextpt_color=yellow, nextpt_vertex_size=7
+  visual_hints = edge_color=cyan, vertex_color=cyan, edge_size=2
+}
+
+// -------------------------------------------------------
+// 6. Behavior: Return to Home / Surface Point
+// -------------------------------------------------------
+Behavior = BHV_Waypoint
+{
+  name       = waypt_return
+  pwt        = 100
+  condition  = MODE == RETURNING
+  perpetual  = true
+  endflag    = DEPLOY = false
+  endflag    = RETURN = false
+
+  speed      = 0.50
+  radius     = 2.0
+  point      = 0,0
+
+  visual_hints = edge_color=orange, vertex_color=white
+}
+
+// -------------------------------------------------------
+// 7. Behavior: Station Loiter
+// -------------------------------------------------------
+Behavior = BHV_Loiter
+{
+  name          = loiter_station
+  pwt           = 100
+  condition     = MODE == LOITERING
+
+  speed         = 0.40
+  radius        = 3.0
+  center_assign = 12,-4
+  clockwise     = true
+}
+
+// -------------------------------------------------------
+// 8. Behavior: Station Keeping at Origin (0,0) upon Mission Completion
+// Holds exact position and depth (5.0m) at origin when survey completes.
+// -------------------------------------------------------
+Behavior = BHV_StationKeep
+{
+  name            = station_keep_origin
+  pwt             = 100
+  condition       = MODE == STATION_KEEPING
+
+  station_pt      = 0,0
+  inner_radius    = 0.8
+  outer_radius    = 2.5
+  outer_speed     = 0.3
+  swing_time      = 4
+
+  visual_hints    = vertex_size=5, edge_color=green
+}

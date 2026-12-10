@@ -1,0 +1,64 @@
+Komponen,Simbol,File_Lokal,Nomor_Baris,Nilai_Aktual,Satuan,Konvensi_Tanda,Kerangka_Acuan,Penjelasan_Fisik,Status_Verifikasi
+Massa Kering,m,models/bluerov2_heavy/model.sdf,Line 11,13.0,kg,Positif,Body FLU / FRD,Massa total kendaraan tanpa air,LULUS
+Pusat Gravitasi (CG),x_G,models/bluerov2_heavy/model.sdf,Line 10,0.0,m,Netral,Body (FLU/FRD),Posisi longitudinal CG terhadap origin base_link,LULUS
+Pusat Gravitasi (CG),y_G,models/bluerov2_heavy/model.sdf,Line 10,0.0,m,Netral,Body (FLU/FRD),Posisi transversal CG terhadap origin base_link,LULUS
+Pusat Gravitasi (CG),z_G (FLU),models/bluerov2_heavy/model.sdf,Line 10,+0.011,m,Positif (ke atas),Body FLU (Gazebo),Posisi vertikal CG di Gazebo (+11 mm di atas origin),LULUS
+Pusat Gravitasi (CG),z_G (FRD),models/bluerov2_heavy/model.sdf,Line 10,-0.011,m,Negatif (ke atas),Body FRD (Fossen),Posisi vertikal CG di Fossen (-11 mm di atas origin),LULUS
+Inersia terhadap CG,Ixx_G,models/bluerov2_heavy/model.sdf,Line 13,0.26,kg m^2,Positif,Body (Prinsipal CG),Momen inersia roll terhadap CG,LULUS
+Inersia terhadap CG,Iyy_G,models/bluerov2_heavy/model.sdf,Line 16,0.23,kg m^2,Positif,Body (Prinsipal CG),Momen inersia pitch terhadap CG,LULUS
+Inersia terhadap CG,Izz_G,models/bluerov2_heavy/model.sdf,Line 18,0.37,kg m^2,Positif,Body (Prinsipal CG),Momen inersia yaw terhadap CG,LULUS
+Produk Inersia,Ixy_G,models/bluerov2_heavy/model.sdf,Line 14,0.0,kg m^2,Nol,Body (Prinsipal CG),Produk inersia xy simetris,LULUS
+Produk Inersia,Ixz_G,models/bluerov2_heavy/model.sdf,Line 15,0.0,kg m^2,Nol,Body (Prinsipal CG),Produk inersia xz simetris,LULUS
+Produk Inersia,Iyz_G,models/bluerov2_heavy/model.sdf,Line 17,0.0,kg m^2,Nol,Body (Prinsipal CG),Produk inersia yz simetris,LULUS
+Inersia terhadap Origin,Ixx_O,Diturunkan via Huygens-Steiner,-,0.261573,kg m^2,Positif,Body Origin O,Ixx_O = Ixx_G + m*z_G^2,LULUS
+Inersia terhadap Origin,Iyy_O,Diturunkan via Huygens-Steiner,-,0.231573,kg m^2,Positif,Body Origin O,Iyy_O = Iyy_G + m*z_G^2,LULUS
+Inersia terhadap Origin,Izz_O,Diturunkan via Huygens-Steiner,-,0.370000,kg m^2,Positif,Body Origin O,Izz_O = Izz_G (karena x_G=y_G=0),LULUS
+Pusat Apung (CB),x_B,models/bluerov2_heavy/model.sdf,Line 33,0.0,m,Netral,Body (FLU/FRD),Posisi longitudinal CB terhadap origin,LULUS
+Pusat Apung (CB),y_B,models/bluerov2_heavy/model.sdf,Line 33,0.0,m,Netral,Body (FLU/FRD),Posisi transversal CB terhadap origin,LULUS
+Pusat Apung (CB),z_B (FLU),models/bluerov2_heavy/model.sdf,Line 33,+0.060,m,Positif (ke atas),Body FLU (Gazebo),Posisi vertikal CB di Gazebo (+60 mm di atas origin),LULUS
+Pusat Apung (CB),z_B (FRD),models/bluerov2_heavy/model.sdf,Line 33,-0.060,m,Negatif (ke atas),Body FRD (Fossen),Posisi vertikal CB di Fossen (-60 mm di atas origin),LULUS
+Jarak Metasentrik Vertikal,BG = z_B - z_G (FLU),models/bluerov2_heavy/model.sdf,-,+0.049,m,Positif (CB di atas CG),Body FLU,+49 mm lengan pemulih stabilitas hidrostatik,LULUS
+Geometri Apung,Box_Length_X,models/bluerov2_heavy/model.sdf,Line 36,0.457,m,Positif,Body Box,Panjang collision box sintetik,LULUS
+Geometri Apung,Box_Width_Y,models/bluerov2_heavy/model.sdf,Line 36,0.575,m,Positif,Body Box,Lebar collision box sintetik,LULUS
+Geometri Apung,Box_Height_Z,models/bluerov2_heavy/model.sdf,Line 36,0.051,m,Positif,Body Box,Tebal collision box sintetik penentu volume apung,LULUS
+Volume Displacemen,V,Dihitung dari collision box,Line 36,0.0134015,m^3,Positif,Volume Tertutup,Volume air yang dipindahkan = 0.457*0.575*0.051,LULUS
+Densitas Air (SDF),rho_sdf,models/bluerov2_heavy/model.sdf,Line 131,1000.0,kg/m^3,Positif,Fluida Lokal,Densitas air pada plugin hidrodinamika,LULUS
+Densitas Air (World),rho_world,worlds/bluerov2_heavy_underwater.world,Line 42,1000.0,kg/m^3,Positif,Fluida Global,Densitas air pada plugin buoyancy Gazebo,LULUS
+Massa Displacemen Air,m_disp,Dihitung (rho*V),-,13.4015,kg,Positif,Massa Ekuivalen,Massa air yang dipindahkan oleh gaya Archimedes,LULUS
+Gaya Berat,W,Dihitung (m*g),-,127.486,N,Positif (ke bawah di FRD),Inersial / Body,Gaya gravitasi bumi pada ROV (g = 9.80665 m/s^2),LULUS
+Gaya Apung Archimedes,B,Dihitung (rho*V*g),-,131.424,N,Negatif (ke atas di FRD),Inersial / Body,Gaya apung hidrostatik total,LULUS
+Selisih Gaya Apung Bersih,B - W,Dihitung,-,+3.938,N,Positif (Net Positif),Inersial / Body,ROV mengapung positif (+0.4015 kg) untuk keselamatan darurat,LULUS
+Massa Tambah Surge,X_udot,models/bluerov2_heavy/model.sdf,Line 133,0.0,kg,Nol,Body FRD,Massa tambah translasi sumbu x diatur nol pada simulasi,LULUS
+Massa Tambah Sway,Y_vdot,models/bluerov2_heavy/model.sdf,Line 134,0.0,kg,Nol,Body FRD,Massa tambah translasi sumbu y diatur nol pada simulasi,LULUS
+Massa Tambah Heave,Z_wdot,models/bluerov2_heavy/model.sdf,Line 135,0.0,kg,Nol,Body FRD,Massa tambah translasi sumbu z diatur nol pada simulasi,LULUS
+Massa Tambah Roll,K_pdot,models/bluerov2_heavy/model.sdf,Line 136,-0.2,kg m^2,Negatif Derivatif,Body FRD,Inersia tambah rotasi roll (M_A(4,4) = -K_pdot = +0.2),LULUS
+Massa Tambah Pitch,M_qdot,models/bluerov2_heavy/model.sdf,Line 137,-0.2,kg m^2,Negatif Derivatif,Body FRD,Inersia tambah rotasi pitch (M_A(5,5) = -M_qdot = +0.2),LULUS
+Massa Tambah Yaw,N_rdot,models/bluerov2_heavy/model.sdf,Line 138,-0.2,kg m^2,Negatif Derivatif,Body FRD,Inersia tambah rotasi yaw (M_A(6,6) = -N_rdot = +0.2),LULUS
+Redaman Linier Surge,X_u,models/bluerov2_heavy/model.sdf,Line 140,-4.0,N s/m,Negatif Derivatif,Body FRD,Koefisien hambatan linier translasi x (D_lin(1,1) = +4.0),LULUS
+Redaman Linier Sway,Y_v,models/bluerov2_heavy/model.sdf,Line 141,-8.0,N s/m,Negatif Derivatif,Body FRD,Koefisien hambatan linier translasi y (D_lin(2,2) = +8.0),LULUS
+Redaman Linier Heave,Z_w,models/bluerov2_heavy/model.sdf,Line 142,-12.0,N s/m,Negatif Derivatif,Body FRD,Koefisien hambatan linier translasi z (D_lin(3,3) = +12.0),LULUS
+Redaman Linier Roll (SDF Aktif),K_p,models/bluerov2_heavy/model.sdf,Line 143,-2.5,N m s/rad,Negatif Derivatif,Body FRD,Koefisien hambatan linier rotasi roll di SDF aktif (D_lin(4,4) = +2.5),LULUS
+Redaman Linier Roll (YAML Sumber),kP_yaml,models/bluerov2_heavy/configs.yaml,Line 22,-1.0,N m s/rad,Negatif Derivatif,Body FRD,Nilai awal configs.yaml sebelum dituning pada SDF,DIVERIFIKASI_BERBEDA
+Redaman Linier Pitch (SDF Aktif),M_q,models/bluerov2_heavy/model.sdf,Line 144,-2.5,N m s/rad,Negatif Derivatif,Body FRD,Koefisien hambatan linier rotasi pitch di SDF aktif (D_lin(5,5) = +2.5),LULUS
+Redaman Linier Pitch (YAML Sumber),mQ_yaml,models/bluerov2_heavy/configs.yaml,Line 23,-1.0,N m s/rad,Negatif Derivatif,Body FRD,Nilai awal configs.yaml sebelum dituning pada SDF,DIVERIFIKASI_BERBEDA
+Redaman Linier Yaw (SDF Aktif),N_r,models/bluerov2_heavy/model.sdf,Line 145,-3.0,N m s/rad,Negatif Derivatif,Body FRD,Koefisien hambatan linier rotasi yaw di SDF aktif (D_lin(6,6) = +3.0),LULUS
+Redaman Linier Yaw (YAML Sumber),nR_yaml,models/bluerov2_heavy/configs.yaml,Line 24,-1.5,N m s/rad,Negatif Derivatif,Body FRD,Nilai awal configs.yaml sebelum dituning pada SDF,DIVERIFIKASI_BERBEDA
+Redaman Kuadratik Surge,X_u|u|,models/bluerov2_heavy/model.sdf,Line 147,-58.42,kg/m,Negatif Derivatif,Body FRD,Koefisien drag kuadratik surge (D_quad(1,1) = 58.42*|u|),LULUS
+Redaman Kuadratik Sway,Y_v|v|,models/bluerov2_heavy/model.sdf,Line 148,-55.137,kg/m,Negatif Derivatif,Body FRD,Koefisien drag kuadratik sway (D_quad(2,2) = 55.137*|v|),LULUS
+Redaman Kuadratik Heave,Z_w|w|,models/bluerov2_heavy/model.sdf,Line 149,-124.818,kg/m,Negatif Derivatif,Body FRD,Koefisien drag kuadratik heave (D_quad(3,3) = 124.818*|w|),LULUS
+Redaman Kuadratik Roll,K_p|p|,models/bluerov2_heavy/model.sdf,Line 150,-10.0,kg m^2,Negatif Derivatif,Body FRD,Koefisien drag kuadratik roll (D_quad(4,4) = 10.0*|p|),LULUS
+Redaman Kuadratik Pitch,M_q|q|,models/bluerov2_heavy/model.sdf,Line 151,-10.0,kg m^2,Negatif Derivatif,Body FRD,Koefisien drag kuadratik pitch (D_quad(5,5) = 10.0*|q|),LULUS
+Redaman Kuadratik Yaw,N_r|r|,models/bluerov2_heavy/model.sdf,Line 152,-15.0,kg m^2,Negatif Derivatif,Body FRD,Koefisien drag kuadratik yaw (D_quad(6,6) = 15.0*|r|),LULUS
+Konfigurasi Thruster 1,T1,[0.14 -0.092 0.0],models/bluerov2_heavy/model.sdf,Line 156,[-0.707 -0.707 0],m / vektor,Sudut 45 deg CCW,Body FLU,Pendorong horizontal depan kanan,LULUS
+Konfigurasi Thruster 2,T2,[0.14 0.092 0.0],models/bluerov2_heavy/model.sdf,Line 179,[-0.707 +0.707 0],m / vektor,Sudut -45 deg CCW,Body FLU,Pendorong horizontal depan kiri,LULUS
+Konfigurasi Thruster 3,T3,[-0.14 -0.092 0.0],models/bluerov2_heavy/model.sdf,Line 202,[+0.707 -0.707 0],m / vektor,Sudut 135 deg CW,Body FLU,Pendorong horizontal belakang kanan,LULUS
+Konfigurasi Thruster 4,T4,[-0.14 0.092 0.0],models/bluerov2_heavy/model.sdf,Line 225,[+0.707 +0.707 0],m / vektor,Sudut -135 deg CW,Body FLU,Pendorong horizontal belakang kiri,LULUS
+Konfigurasi Thruster 5,T5,[0.118 -0.215 0.064],models/bluerov2_heavy/model.sdf,Line 248,[0 0 -1],m / vektor,Vertikal CCW,Body FLU,Pendorong vertikal depan kanan,LULUS
+Konfigurasi Thruster 6,T6,[0.118 0.215 0.064],models/bluerov2_heavy/model.sdf,Line 271,[0 0 -1],m / vektor,Vertikal CW,Body FLU,Pendorong vertikal depan kiri,LULUS
+Konfigurasi Thruster 7,T7,[-0.118 -0.215 0.064],models/bluerov2_heavy/model.sdf,Line 294,[0 0 -1],m / vektor,Vertikal CW,Body FLU,Pendorong vertikal belakang kanan,LULUS
+Konfigurasi Thruster 8,T8,[-0.118 0.215 0.064],models/bluerov2_heavy/model.sdf,Line 317,[0 0 -1],m / vektor,Vertikal CCW,Body FLU,Pendorong vertikal belakang kiri,LULUS
+PWM Range Thruster,PWM_Range,models/bluerov2_heavy/model.sdf,Lines 524-593,[1100 1900],us,Standar ArduSub,Servo Controller,Rentang pulsa PWM penggerak ESC T200,LULUS
+ArduPilot FDM Port,FDM_Port,models/bluerov2_heavy/model.sdf,Line 506,9002,TCP/UDP,Localhost,ArduPilot SITL,Port inter-process komunikasi SITL dengan Gazebo,LULUS
+Transformasi Body ke ArduPilot,BdyG_to_BdyA,models/bluerov2_heavy/model.sdf,Line 512,"[0 0 0 3.142 0 0]",rad,Rotasi pi pada roll,FLU ke FRD,Transformasi orientasi Gazebo FLU ke ArduSub FRD,LULUS
+Transformasi World ke NED,WldG_to_NED,models/bluerov2_heavy/model.sdf,Line 516,"[0 0 0 3.142 0 1.571]",rad,Rotasi pi roll + pi/2 yaw,ENU ke NED,Transformasi orientasi Gazebo ENU ke ArduSub NED,LULUS
+

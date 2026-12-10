@@ -1,0 +1,28 @@
+# ============================================================================
+# ROV MANTRA — External ROS 2 / Gazebo Vendor Dependencies (Pinned Commits)
+# ============================================================================
+# Usage (from workspace root):
+#   sudo apt install -y python3-vcstool
+#   vcs import src < mantra_deps.repos
+#   ./scripts/setup/apply_vendor_overrides.sh
+#
+# All repositories below are locked to exact 40-character commit SHAs matching
+# the validated ROS 2 Humble + Gazebo Harmonic + ArduSub SITL baseline.
+# ============================================================================
+repositories:
+  ardupilot_gazebo:
+    type: git
+    url: https://github.com/ArduPilot/ardupilot_gazebo.git
+    version: 4b30a3d8ac2276fb590a28f562304cf49fee4ca3
+  orb_slam_2_ros:
+    type: git
+    url: https://github.com/clydemcqueen/orb_slam_2_ros.git
+    version: d1dd7629f6ac2a574ab2d02e0a6cbc88f2481b14
+  mavros:
+    type: git
+    url: https://github.com/mavlink/mavros.git
+    version: 5c68b905ab30de6ce630822dc46c33467e8f23ea
+  mavlink:
+    type: git
+    url: https://github.com/mavlink/mavlink.git
+    version: 527637cb39cb4e52293bea40441810b53f23ff25

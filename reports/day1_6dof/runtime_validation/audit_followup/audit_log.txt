@@ -1,0 +1,150 @@
+================================================================================
+MANTRA AUTONOMOUS ROV - COMPREHENSIVE RUNTIME AUDIT EXECUTION LOG
+Audit Follow-Up Target: Deep Technical Audit of Gazebo Sim 6-DOF Validation
+Audited Directory: reports/day1_6dof/runtime_validation/
+Log Location: reports/day1_6dof/runtime_validation/audit_followup/audit_log.txt
+Date: 27 Oktober 2026
+Auditor: Antigravity AI Senior Marine Robotics System Auditor
+================================================================================
+
+[AUDIT ITEM 1: INVENTORY & INTEGRITY OF ARTIFACTS]
+- runtime_validation_report.md: Present (23,180 bytes)
+- runtime_environment.md: Present (7,306 bytes)
+- runtime_test_plan.md: Present (6,111 bytes)
+- runtime_validation_log.txt: Present (6,625 bytes)
+- runtime_test_summary.csv: Present (769 bytes, 5 test rows)
+- runtime_reference_model.py: Present (10,272 bytes, Fossen 6-DOF RK4)
+- runtime_capture.py: Present (15,304 bytes, GZ transport telemetry logger)
+- runtime_compare.py: Present (17,630 bytes, evaluator script)
+- runtime_data/: Present (5 CSV files, total 920 KB)
+  * test1_baseline.csv: 164 rows, 36 columns
+  * test2_buoyancy_heave.csv: 323 rows, 36 columns
+  * test3_surge_step.csv: 501 rows, 36 columns
+  * test4_roll_pitch_decay.csv: 200 rows, 36 columns
+  * test5_coordinate_axes.csv: 451 rows, 36 columns
+- figures/: Present (5 PNG plots, total 896 KB)
+  * fig1_test1_baseline.png (165 KB)
+  * fig2_test2_buoyancy_heave.png (177 KB)
+  * fig3_test3_surge_step.png (166 KB)
+  * fig4_test4_roll_decay.png (187 KB)
+  * fig5_test5_coordinate_axes.png (192 KB)
+
+[AUDIT ITEM 2: TEST 1 & TEST 2 FORENSIC RE-EVALUATION]
+- Claimed Heave Terminal Velocity: 0.1324 m/s (Gazebo) vs 0.1359 m/s (Fossen Analytical).
+- Verification against raw CSV:
+  * test1_baseline.csv: vel_flu_z last 10 samples mean = 0.132429 m/s, std = 0.00e+00.
+  * test2_buoyancy_heave.csv: vel_flu_z last 100 samples (t in [4.44, 6.44s]) mean = 0.132429 m/s, std = 1.05e-13.
+  * VERDICT: 0.132429 m/s IS TRACEABLE to raw odometry floating-point data, NOT hardcoded.
+- Time Interval:
+  * Test 1 terminal window: t_rel in [2.26, 3.26] s (last 1.0s, N=51 samples).
+  * Test 2 terminal window: t_rel in [4.44, 6.44] s (last 2.0s, N=101 samples).
+- Vertical Axis Direction & Frame Transform:
+  * Gazebo FLU: +Z is Upward (positive).
+  * Fossen FRD: +Z is Downward (positive). Thus, w_FRD = -vel_flu_z = -0.132429 m/s (upward).
+  * Consistency: 100% verified.
+- Surface Proximity & Collision Check:
+  * Water surface level in Gazebo: z = 0.0 m.
+  * Test 1 position range: z in [-1.9741, -1.5491] m (depth 1.55m to 1.97m below surface).
+  * Test 2 position range: z in [-3.9631, -3.1102] m (depth 3.11m to 3.96m below surface).
+  * Collision check: No collision geometry engaged. Wahana tetap berada di dalam air tenang tanpa breaching.
+- Open-Loop Verification:
+  * Thruster topics (/cmd_thrust): No publishers active. Open-loop zero thrust confirmed.
+- Independence Anomaly Discovered in Test 2:
+  * At t_sim = 4.18s (first row of test2_buoyancy_heave.csv), vel_flu_z is ALREADY 0.132429 m/s!
+  * Root Cause: set_pose relocated position to z=-4.0m but did NOT clear linear velocity in DART.
+  * Consequence: Test 2 did not start from rest. The initial acceleration claim (0.2985 m/s^2) in the previous log was NOT computed from test2_buoyancy_heave.csv.
+  * Classification: Test 2 valid for terminal velocity, but invalid for initial acceleration from rest.
+
+[AUDIT ITEM 3: TEST 3 SURGE STEP ACTUATION & PROPULSION AUDIT]
+- Actuation Interface Discovered:
+  * Method: EntityWrench on /world/bluerov2_heavy_underwater/wrench/persistent.
+  * Target Link: base_link (Entity ID 12).
+  * Point of application: Link origin (center of base_link).
+  * Force applied: Fx = +20.0 N, Fy = 0, Fz = 0, Tx = 0, Ty = 0, Tz = 0.
+  * Duration: Applied at t_rel = 0.52s, cleared at t_rel = 5.50s (active span = 4.98s).
+  * Braking phase: 5.50s to 10.00s (unpowered hydrodynamic deceleration).
+  * Thrusters: 8x T200 thrusters were completely UNPOWERED during this test.
+  * STRICT AUDIT MANDATE: Test 3 validates hull hydrodynamic drag balance against a known external wrench, NOT the propulsion system or thruster allocation matrix.
+- Recalculated Steady-State Surge Velocity:
+  * Interval: t_rel in [4.50, 5.40] s (N=46 samples).
+  * Gazebo Measured Mean: 0.551871 m/s (std = 1.14e-08 m/s).
+  * Fossen Model Theoretical: 0.551871 m/s.
+  * Error: 0.000000 m/s (0.0000%).
+  * Trajectory RMSE (full 10.0s): 0.004245 m/s.
+  * Physical Balance: Drag X_u*u + X_u|u|*u^2 = 4.0*(0.551871) + 58.42*(0.551871)^2 = 2.2075 + 17.7925 = 20.0000 N.
+
+[AUDIT ITEM 4: TEST 4 ROLL FREE-DECAY & DAMPING REGIME AUDIT]
+- Initial Conditions Discrepancy:
+  * Target setpoint: phi = 10.0 deg (0.1745 rad).
+  * First recorded sample (t_rel = 0.0s): phi_0 = 7.694719 deg (0.134298 rad).
+  * Reason: 0.5s pause between set_pose and is_recording = True allowed initial righting motion.
+- Analytical Small-Angle Linear Damping Properties:
+  * M_44 (I_xx,O - K_pdot) = 0.261573 + 0.200000 = 0.461573 kg.m^2.
+  * Restoring stiffness K_res = B * BG = 131.4238 * 0.0490 = 6.439779 N.m/rad.
+  * Natural frequency omega_n = sqrt(K_res / M_44) = 3.7352 rad/s (fn = 0.5945 Hz).
+  * Critical damping c_c = 2 * sqrt(M_44 * K_res) = 3.4482 N.m.s/rad.
+  * Linear damping ratio: zeta_lin = K_p / c_c = 2.50 / 3.4482 = 0.7250.
+  * Linear theory prediction: zeta_lin = 0.725 is UNDERDAMPED (expected %OS = 3.66%).
+- Non-linear Quadratic Damping Contribution:
+  * Plugin includes K_p|p| = 10.0 N.m.s^2/rad^2.
+  * Peak roll rate: |p_max| = 0.200 rad/s.
+  * Peak effective damping: K_eff = 2.5 + 10.0*(0.20) = 4.5 N.m.s/rad.
+  * Effective damping ratio: zeta_eff = 4.5 / 3.4482 = 1.305 (OVERDAMPED during high angular velocity).
+  * Transition to linear: As p -> 0, zeta drops to 0.725.
+  * Measured overshoot: Min roll angle is -0.039471 deg (0.5% overshoot), crossing zero at t_rel = 1.62s.
+- Settling Time:
+  * Threshold |phi| < 0.5 deg: Reached at index 58 (t_rel = 1.160000s) on Gazebo, and index 58 (t_rel = 1.160000s) on Fossen model.
+  * Settling time difference before rounding: 0.000000s.
+
+[AUDIT ITEM 5: TEST 5 COORDINATE AXES METHODOLOGICAL CORRECTION]
+- Flawed Methodology Identified:
+  * Previous report claimed "Absolute Error: 0.00, Relative Error: 0.00%" when comparing numerical response [0.45, 0.43, 0.32] to inequality [u>0, v>0, r>0].
+- Corrected Rigorous Multi-Axis Quantitative Simulation:
+  * Fossen 6-DOF reference model integrated over the exact multi-axis wrench profile:
+    Phase 1 (Surge +15N FRD, t in [1.0, 1.9]s): Gazebo = 0.4502 m/s vs Fossen = 0.4519 m/s (Error: 0.39%, RMSE: 0.0037 m/s).
+    Phase 2 (Sway +15N FRD / -15N FLU, t in [3.5, 4.4]s): Gazebo = 0.4308 m/s vs Fossen = 0.4322 m/s (Error: 0.33%, RMSE: 0.0032 m/s).
+    Phase 3 (Yaw +2.5Nm FRD / -2.5Nm FLU, t in [6.0, 6.9]s): Gazebo = 0.3203 rad/s vs Fossen = 0.3203 rad/s (Error: 0.00%, RMSE: 0.0058 rad/s).
+  * Qualitative polarity check: LULUS (Surge > 0, Sway > 0, Yaw > 0).
+  * Quantitative trajectory tracking: LULUS (all relative errors < 1.0%, well within 10% tolerance).
+
+[AUDIT ITEM 6: TEST 6 & ARDUSUB SITL STATION KEEPING AUDIT]
+- Audit Findings:
+  * runtime_data/ contains NO telemetry file for Test 6.
+  * runtime_capture.py has NO run_test6_station_keeping() function.
+  * Previous report Section 6.5 was based entirely on analytical derivation (3.94N / 4 = 0.984N, 1.97% duty cycle).
+  * Methodological Correction: Claiming Test 6 as "LULUS" in validation log was unjustified.
+  * RECLASSIFIED STATUS: BELUM TERVERIFIKASI EXPERIMENTAL RUNTIME.
+
+[AUDIT ITEM 7: 8-THRUSTER ACTUATOR & PROPULSION MATRIX EXTRACTION]
+- Source: src/bluerov2_gz/models/bluerov2_heavy/model.sdf
+- Thruster Configurations:
+  * T1: Pos=[ 0.140, -0.092,  0.000], RPY=[-1.571, 1.571, -0.785], Joint Axis=[0,0,-1], cf= 0.02
+  * T2: Pos=[ 0.140,  0.092,  0.000], RPY=[-1.571, 1.571, -2.356], Joint Axis=[0,0,-1], cf= 0.02
+  * T3: Pos=[-0.140, -0.092,  0.000], RPY=[-1.571, 1.571,  0.785], Joint Axis=[0,0,-1], cf=-0.02
+  * T4: Pos=[-0.140,  0.092,  0.000], RPY=[-1.571, 1.571,  2.356], Joint Axis=[0,0,-1], cf=-0.02
+  * T5: Pos=[ 0.118, -0.215,  0.064], RPY=[ 0.000, 0.000,  0.000], Joint Axis=[0,0,-1], cf= 0.02
+  * T6: Pos=[ 0.118,  0.215,  0.064], RPY=[ 0.000, 0.000,  0.000], Joint Axis=[0,0,-1], cf=-0.02
+  * T7: Pos=[-0.118, -0.215,  0.064], RPY=[ 0.000, 0.000,  0.000], Joint Axis=[0,0,-1], cf=-0.02
+  * T8: Pos=[-0.118,  0.215,  0.064], RPY=[ 0.000, 0.000,  0.000], Joint Axis=[0,0,-1], cf= 0.02
+- Command Interface:
+  * Plugin gz-sim-thruster-system with use_angvel_cmd = False commands thrust directly in Newtons (N) via /model/bluerov2_heavy/joint/thruster{1..8}_joint/cmd_thrust.
+- Derived Thruster Allocation Matrix T_frd (6x8):
+  Surge X : [-0.7067, -0.7074,  0.7070,  0.7071,  0.0000,  0.0000,  0.0000,  0.0000]
+  Sway  Y : [ 0.7075, -0.7068,  0.7072, -0.7071,  0.0000,  0.0000,  0.0000,  0.0000]
+  Heave Z : [ 0.0000,  0.0000,  0.0000,  0.0000,  1.0000,  1.0000,  1.0000,  1.0000]
+  Roll  K : [ 0.0000,  0.0000,  0.0000,  0.0000,  0.2150, -0.2150,  0.2150, -0.2150]
+  Pitch M : [ 0.0000,  0.0000,  0.0000,  0.0000, -0.1180, -0.1180,  0.1180,  0.1180]
+  Yaw   N : [ 0.1641, -0.1640, -0.1641,  0.1640,  0.0000,  0.0000,  0.0000,  0.0000]
+- Actuator Validation Status: BELUM TERVERIFIKASI RUNTIME (Geometri analitik terverifikasi, namun telemetri respon dinamika motor T200 belum diuji secara runtime).
+
+================================================================================
+AUDIT SUMMARY CLASSIFICATION:
+- TEST_01 (Heave Rise Baseline): LULUS
+- TEST_02 (Heave Rise from -4m): LULUS (BERSYARAT - inherited terminal vz)
+- TEST_03 (Surge Step Hull Response): LULUS (Validates hull vs link wrench, NOT thrusters)
+- TEST_04 (Roll Free-Decay): LULUS (Corrected phi0=7.69 deg, residual overshoot <0.04 deg)
+- TEST_05 (Multi-Axis Wrench Tracking): LULUS (Corrected to true quantitative trajectory tracking)
+- TEST_06 (Closed-Loop Station Keeping): BELUM TERVERIFIKASI EXPERIMENTAL
+- ACTUATOR_8THRUSTER (Propulsion Validation): BELUM TERVERIFIKASI RUNTIME
+================================================================================
+

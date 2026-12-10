@@ -1,0 +1,6 @@
+newmtl rock_mat
+Kd 0.550 0.300 0.200
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+map_Kd ../materials/textures/rock_albedo.png

@@ -1,0 +1,71 @@
+# BlueROV2 Heavy Configuration
+# Ground Truth Reference: Chu-Jou Wu (Flinders University, 2018)
+# "6-DoF Modelling and Control of a Remotely Operated Vehicle"
+
+model_name: "bluerov2_heavy"
+mass: 11.5
+control_method: 0
+bounding_box:
+  x: 0.457
+  y: 0.575
+  z: 0.254
+center_of_mass:
+  x: 0.0
+  y: 0.0
+  z: -0.02
+center_of_volume:
+  x: 0.0
+  y: 0.0
+  z: 0.0
+buoyancy_adjustment: 0.2
+inertia:
+  ixx: 0.16
+  iyy: 0.16
+  izz: 0.16
+drag:
+  linear:
+    xU: -4.03
+    yV: -6.22
+    zW: -5.18
+    kP: -0.07
+    mQ: -0.07
+    nR: -0.07
+  quadratic:
+    xUabsU: -18.18
+    yVabsV: -21.66
+    zWabsW: -36.99
+    kPabsP: -1.55
+    mQabsQ: -1.55
+    nRabsR: -1.55
+added_mass:
+  xDotU: -5.5
+  yDotV: -12.7
+  zDotW: -14.57
+  kDotP: -0.12
+  mDotQ: -0.12
+  nDotR: -0.12
+thrusters:
+  - x: 0.156 # Thruster 1 (Table 4.2: 156 mm, 111 mm, 85 mm)
+    y: -0.111
+    z: 0.085
+  - x: 0.156 # Thruster 2
+    y: 0.111
+    z: 0.085
+  - x: -0.156 # Thruster 3
+    y: -0.111
+    z: 0.085
+  - x: -0.156 # Thruster 4
+    y: 0.111
+    z: 0.085
+  - x: 0.120 # Thruster 5 (Table 4.2: 120 mm, 218 mm, 0 mm)
+    y: -0.218
+    z: 0.0
+  - x: 0.120 # Thruster 6
+    y: 0.218
+    z: 0.0
+  - x: -0.120 # Thruster 7
+    y: -0.218
+    z: 0.0
+  - x: -0.120 # Thruster 8
+    y: 0.218
+    z: 0.0

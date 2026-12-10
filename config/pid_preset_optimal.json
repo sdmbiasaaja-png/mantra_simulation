@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-10-15T21:26:42.834272",
+  "yaw": {
+    "kp": 1.42,
+    "kd": 0.55,
+    "ki": 0.0,
+    "max_rate": 1.2
+  },
+  "depth": {
+    "kp": 0.7,
+    "kd": 0.25,
+    "ki": 0.0,
+    "max_rate": 0.3
+  },
+  "speed": {
+    "kp": 0.1,
+    "kd": 0.0,
+    "ki": 0.1,
+    "max_speed": 0.7
+  },
+  "hold_3d": {
+    "kp_surge": 95.0,
+    "kd_surge": 85.0,
+    "ki_surge": 25.0,
+    "kp_sway": 115.0,
+    "kd_sway": 95.0,
+    "ki_sway": 30.0,
+    "kp_heave": 85.0,
+    "kd_heave": 55.0,
+    "ki_heave": 25.0,
+    "kp_yaw": 450.0,
+    "kd_yaw": 180.0,
+    "ki_yaw": 35.0
+  }
+}

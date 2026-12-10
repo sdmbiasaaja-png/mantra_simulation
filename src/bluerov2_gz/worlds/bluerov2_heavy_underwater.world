@@ -1,0 +1,496 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="bluerov2_heavy_underwater">
+
+    <!-- Base Gazebo plugins -->
+    <plugin
+        filename="gz-sim-physics-system"
+        name="gz::sim::systems::Physics">
+    </plugin>
+    <plugin
+        filename="gz-sim-user-commands-system"
+        name="gz::sim::systems::UserCommands">
+    </plugin>
+    <plugin
+        filename="gz-sim-scene-broadcaster-system"
+        name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+
+    <!-- Apply Link Wrench plugin for dynamic current disturbance injection -->
+    <plugin
+        filename="gz-sim-apply-link-wrench-system"
+        name="gz::sim::systems::ApplyLinkWrench">
+    </plugin>
+
+    <!-- Particle Emitter System for Dynamic Environmental Weather (Pantai Sadeng Sea Rain/Storm) -->
+    <plugin
+        filename="gz-sim-particle-emitter-system"
+        name="gz::sim::systems::ParticleEmitter">
+    </plugin>
+
+    <!-- IMU plugin manages all IMU sensors -->
+    <plugin filename="libgz-sim-imu-system.so"
+            name="gz::sim::systems::Imu">
+    </plugin>
+
+    <!-- Buoyancy plugin manages buoyancy for all models -->
+    <plugin
+        filename="gz-sim-buoyancy-system"
+        name="gz::sim::systems::Buoyancy">
+      <!-- Fluid density is 1 (air) above 0 and 1000 (water) below 0 -->
+      <graded_buoyancy>
+        <default_density>1000</default_density>
+        <density_change>
+          <above_depth>0</above_depth>
+          <density>1</density>
+        </density_change>
+      </graded_buoyancy>
+      <!-- Enable by model name -->
+      <enable>bluerov2_heavy</enable>
+    </plugin>
+
+    <!-- Sensors plugin manages lidar/sonar/camera rendering -->
+    <plugin
+        filename="gz-sim-sensors-system"
+        name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Hydrodynamic environmental water current (0.35 m/s base with perturbation) -->
+    <plugin
+        filename="gz-sim-wind-effects-system"
+        name="gz::sim::systems::WindEffects">
+      <force_approximation_scaling_factor>0.85</force_approximation_scaling_factor>
+      <horizontal>
+        <magnitude>
+          <time_for_rise>10</time_for_rise>
+          <sin>
+            <amplitude_percent>0.15</amplitude_percent>
+            <period>15</period>
+          </sin>
+          <noise type="gaussian">
+            <mean>0.35</mean>
+            <stddev>0.05</stddev>
+          </noise>
+        </magnitude>
+        <direction>
+          <time_for_rise>10</time_for_rise>
+          <sin>
+            <amplitude>0.25</amplitude>
+            <period>30</period>
+          </sin>
+        </direction>
+      </horizontal>
+    </plugin>
+
+    <!-- Photorealistic Ocean Atmosphere, Dynamic Sky Dome & Clouds -->
+    <scene>
+      <ambient>0.65 0.65 0.65 1.0</ambient>
+      <background>0.4 0.7 0.95 1.0</background>
+      <shadows>true</shadows>
+      <sky>
+        <time>12.0</time>
+        <sunrise>6.0</sunrise>
+        <sunset>18.0</sunset>
+        <clouds>
+          <speed>0.5</speed>
+          <humidity>0.55</humidity>
+          <mean_size>0.08</mean_size>
+        </clouds>
+      </sky>
+    </scene>
+
+    <!-- Natural Oceanic Sunlight with Shadows -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 30 0 0 0</pose>
+      <diffuse>0.95 0.95 0.90 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.3 0.2 -1.0</direction>
+    </light>
+
+    <!-- Dynamic Tropical Sea Rain Generator for Pantai Sadeng Hujan & Badai -->
+    <model name="rain_generator">
+      <static>true</static>
+      <!-- Positioned at z=4m above surface, emitting downwards (pitch=3.14159) through the entire water column -->
+      <pose>0 0 4 0 3.14159265 0</pose>
+      <link name="rain_link">
+        <particle_emitter name="rain_emitter" type="box">
+          <emitting>false</emitting>
+          <size>80 80 1</size>
+          <particle_size>0.08 1.8 0.08</particle_size>
+          <lifetime>2.2</lifetime>
+          <min_velocity>12.0</min_velocity>
+          <max_velocity>18.0</max_velocity>
+          <scale_rate>0.0</scale_rate>
+          <rate>1500</rate>
+          <material>
+            <ambient>0.85 0.92 1.00 0.90</ambient>
+            <diffuse>0.85 0.92 1.00 0.90</diffuse>
+            <specular>1.00 1.00 1.00 1.00</specular>
+          </material>
+          <color_start>0.85 0.95 1.00 0.90</color_start>
+          <color_end>0.50 0.70 0.90 0.35</color_end>
+        </particle_emitter>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://sand_heightmap</uri>
+      <pose>0 7 -10 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://bluerov2_heavy</uri>
+      <pose>0 0 -2 0 0 0</pose>
+    </include>
+
+    <!-- Photorealistic Marine Megafauna: Giant Blue Whale (Balaenoptera musculus) -->
+    <actor name="giant_blue_whale">
+      <skin>
+        <filename>model://giant_blue_whale/meshes/blue_whale.dae</filename>
+        <scale>0.35 0.35 0.35</scale>
+      </skin>
+      <script>
+        <loop>true</loop>
+        <delay_start>0.000000</delay_start>
+        <auto_start>true</auto_start>
+                        <trajectory id="0" type="swim" tension="0.1">
+          <waypoint>
+            <time>0.0</time>
+            <pose>16.00 0.10 -3.00 0.000 0.000 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>1.0</time>
+            <pose>16.01 0.10 -3.00 0.000 0.000 3.146</pose>
+          </waypoint>
+          <waypoint>
+            <time>2.0</time>
+            <pose>16.02 0.10 -3.00 0.000 0.000 3.150</pose>
+          </waypoint>
+          <waypoint>
+            <time>3.0</time>
+            <pose>16.04 0.09 -3.00 0.000 0.000 3.154</pose>
+          </waypoint>
+          <waypoint>
+            <time>4.0</time>
+            <pose>16.05 0.08 -3.00 0.000 0.000 3.158</pose>
+          </waypoint>
+          <waypoint>
+            <time>5.0</time>
+            <pose>16.06 0.07 -3.00 0.000 0.000 3.161</pose>
+          </waypoint>
+          <waypoint>
+            <time>6.0</time>
+            <pose>16.07 0.06 -3.00 0.000 0.000 3.165</pose>
+          </waypoint>
+          <waypoint>
+            <time>7.0</time>
+            <pose>16.08 0.05 -3.00 0.000 0.000 3.169</pose>
+          </waypoint>
+          <waypoint>
+            <time>8.0</time>
+            <pose>16.09 0.03 -3.00 0.000 0.000 3.172</pose>
+          </waypoint>
+          <waypoint>
+            <time>9.0</time>
+            <pose>16.10 0.02 -3.00 0.000 0.000 3.175</pose>
+          </waypoint>
+          <waypoint>
+            <time>10.0</time>
+            <pose>16.11 0.00 -3.00 0.000 0.000 3.178</pose>
+          </waypoint>
+          <waypoint>
+            <time>11.0</time>
+            <pose>16.11 -0.02 -3.00 0.000 0.000 3.181</pose>
+          </waypoint>
+          <waypoint>
+            <time>12.0</time>
+            <pose>16.12 -0.03 -3.00 0.000 0.000 3.184</pose>
+          </waypoint>
+          <waypoint>
+            <time>13.0</time>
+            <pose>16.13 -0.05 -3.00 0.000 0.000 3.186</pose>
+          </waypoint>
+          <waypoint>
+            <time>14.0</time>
+            <pose>16.13 -0.06 -3.00 0.000 0.000 3.188</pose>
+          </waypoint>
+          <waypoint>
+            <time>15.0</time>
+            <pose>16.14 -0.07 -3.00 0.000 0.000 3.190</pose>
+          </waypoint>
+          <waypoint>
+            <time>16.0</time>
+            <pose>16.14 -0.08 -3.00 0.000 0.000 3.191</pose>
+          </waypoint>
+          <waypoint>
+            <time>17.0</time>
+            <pose>16.15 -0.09 -3.00 0.000 0.000 3.192</pose>
+          </waypoint>
+          <waypoint>
+            <time>18.0</time>
+            <pose>16.15 -0.10 -3.00 0.000 0.000 3.193</pose>
+          </waypoint>
+          <waypoint>
+            <time>19.0</time>
+            <pose>16.15 -0.10 -3.00 0.000 0.000 3.193</pose>
+          </waypoint>
+          <waypoint>
+            <time>20.0</time>
+            <pose>16.15 -0.10 -3.00 0.000 0.000 3.194</pose>
+          </waypoint>
+          <waypoint>
+            <time>21.0</time>
+            <pose>16.15 -0.10 -3.00 0.000 0.000 3.193</pose>
+          </waypoint>
+          <waypoint>
+            <time>22.0</time>
+            <pose>16.15 -0.10 -3.00 0.000 0.000 3.193</pose>
+          </waypoint>
+          <waypoint>
+            <time>23.0</time>
+            <pose>16.15 -0.09 -3.00 0.000 0.000 3.192</pose>
+          </waypoint>
+          <waypoint>
+            <time>24.0</time>
+            <pose>16.14 -0.08 -3.00 0.000 0.000 3.191</pose>
+          </waypoint>
+          <waypoint>
+            <time>25.0</time>
+            <pose>16.14 -0.07 -3.00 0.000 0.000 3.190</pose>
+          </waypoint>
+          <waypoint>
+            <time>26.0</time>
+            <pose>16.13 -0.06 -3.00 0.000 0.000 3.188</pose>
+          </waypoint>
+          <waypoint>
+            <time>27.0</time>
+            <pose>16.13 -0.05 -3.00 0.000 0.000 3.186</pose>
+          </waypoint>
+          <waypoint>
+            <time>28.0</time>
+            <pose>16.12 -0.03 -3.00 0.000 0.000 3.184</pose>
+          </waypoint>
+          <waypoint>
+            <time>29.0</time>
+            <pose>16.11 -0.02 -3.00 0.000 0.000 3.181</pose>
+          </waypoint>
+          <waypoint>
+            <time>30.0</time>
+            <pose>16.11 -0.00 -3.00 0.000 0.000 3.178</pose>
+          </waypoint>
+          <waypoint>
+            <time>31.0</time>
+            <pose>16.10 0.02 -3.00 0.000 0.000 3.175</pose>
+          </waypoint>
+          <waypoint>
+            <time>32.0</time>
+            <pose>16.09 0.03 -3.00 0.000 0.000 3.172</pose>
+          </waypoint>
+          <waypoint>
+            <time>33.0</time>
+            <pose>16.08 0.05 -3.00 0.000 0.000 3.169</pose>
+          </waypoint>
+          <waypoint>
+            <time>34.0</time>
+            <pose>16.07 0.06 -3.00 0.000 0.000 3.165</pose>
+          </waypoint>
+          <waypoint>
+            <time>35.0</time>
+            <pose>16.06 0.07 -3.00 0.000 0.000 3.161</pose>
+          </waypoint>
+          <waypoint>
+            <time>36.0</time>
+            <pose>16.05 0.08 -3.00 0.000 0.000 3.158</pose>
+          </waypoint>
+          <waypoint>
+            <time>37.0</time>
+            <pose>16.04 0.09 -3.00 0.000 0.000 3.154</pose>
+          </waypoint>
+          <waypoint>
+            <time>38.0</time>
+            <pose>16.02 0.10 -3.00 0.000 0.000 3.150</pose>
+          </waypoint>
+          <waypoint>
+            <time>39.0</time>
+            <pose>16.01 0.10 -3.00 0.000 0.000 3.146</pose>
+          </waypoint>
+          <waypoint>
+            <time>40.0</time>
+            <pose>16.00 0.10 -3.00 0.000 0.000 3.142</pose>
+          </waypoint>
+          <waypoint>
+            <time>41.0</time>
+            <pose>15.99 0.10 -3.00 0.000 0.000 3.138</pose>
+          </waypoint>
+          <waypoint>
+            <time>42.0</time>
+            <pose>15.98 0.10 -3.00 0.000 0.000 3.133</pose>
+          </waypoint>
+          <waypoint>
+            <time>43.0</time>
+            <pose>15.96 0.09 -3.00 0.000 0.000 3.129</pose>
+          </waypoint>
+          <waypoint>
+            <time>44.0</time>
+            <pose>15.95 0.08 -3.00 0.000 0.000 3.126</pose>
+          </waypoint>
+          <waypoint>
+            <time>45.0</time>
+            <pose>15.94 0.07 -3.00 0.000 0.000 3.122</pose>
+          </waypoint>
+          <waypoint>
+            <time>46.0</time>
+            <pose>15.93 0.06 -3.00 0.000 0.000 3.118</pose>
+          </waypoint>
+          <waypoint>
+            <time>47.0</time>
+            <pose>15.92 0.05 -3.00 0.000 0.000 3.114</pose>
+          </waypoint>
+          <waypoint>
+            <time>48.0</time>
+            <pose>15.91 0.03 -3.00 0.000 0.000 3.111</pose>
+          </waypoint>
+          <waypoint>
+            <time>49.0</time>
+            <pose>15.90 0.02 -3.00 0.000 0.000 3.108</pose>
+          </waypoint>
+          <waypoint>
+            <time>50.0</time>
+            <pose>15.89 0.00 -3.00 0.000 0.000 3.105</pose>
+          </waypoint>
+          <waypoint>
+            <time>51.0</time>
+            <pose>15.89 -0.02 -3.00 0.000 0.000 3.102</pose>
+          </waypoint>
+          <waypoint>
+            <time>52.0</time>
+            <pose>15.88 -0.03 -3.00 0.000 0.000 3.100</pose>
+          </waypoint>
+          <waypoint>
+            <time>53.0</time>
+            <pose>15.87 -0.05 -3.00 0.000 0.000 3.097</pose>
+          </waypoint>
+          <waypoint>
+            <time>54.0</time>
+            <pose>15.87 -0.06 -3.00 0.000 0.000 3.095</pose>
+          </waypoint>
+          <waypoint>
+            <time>55.0</time>
+            <pose>15.86 -0.07 -3.00 0.000 0.000 3.094</pose>
+          </waypoint>
+          <waypoint>
+            <time>56.0</time>
+            <pose>15.86 -0.08 -3.00 0.000 0.000 3.092</pose>
+          </waypoint>
+          <waypoint>
+            <time>57.0</time>
+            <pose>15.85 -0.09 -3.00 0.000 0.000 3.091</pose>
+          </waypoint>
+          <waypoint>
+            <time>58.0</time>
+            <pose>15.85 -0.10 -3.00 0.000 0.000 3.090</pose>
+          </waypoint>
+          <waypoint>
+            <time>59.0</time>
+            <pose>15.85 -0.10 -3.00 0.000 0.000 3.090</pose>
+          </waypoint>
+          <waypoint>
+            <time>60.0</time>
+            <pose>15.85 -0.10 -3.00 0.000 0.000 3.090</pose>
+          </waypoint>
+          <waypoint>
+            <time>61.0</time>
+            <pose>15.85 -0.10 -3.00 0.000 0.000 3.090</pose>
+          </waypoint>
+          <waypoint>
+            <time>62.0</time>
+            <pose>15.85 -0.10 -3.00 0.000 0.000 3.090</pose>
+          </waypoint>
+          <waypoint>
+            <time>63.0</time>
+            <pose>15.85 -0.09 -3.00 0.000 0.000 3.091</pose>
+          </waypoint>
+          <waypoint>
+            <time>64.0</time>
+            <pose>15.86 -0.08 -3.00 0.000 0.000 3.092</pose>
+          </waypoint>
+          <waypoint>
+            <time>65.0</time>
+            <pose>15.86 -0.07 -3.00 0.000 0.000 3.094</pose>
+          </waypoint>
+          <waypoint>
+            <time>66.0</time>
+            <pose>15.87 -0.06 -3.00 0.000 0.000 3.095</pose>
+          </waypoint>
+          <waypoint>
+            <time>67.0</time>
+            <pose>15.87 -0.05 -3.00 0.000 0.000 3.097</pose>
+          </waypoint>
+          <waypoint>
+            <time>68.0</time>
+            <pose>15.88 -0.03 -3.00 0.000 0.000 3.100</pose>
+          </waypoint>
+          <waypoint>
+            <time>69.0</time>
+            <pose>15.89 -0.02 -3.00 0.000 0.000 3.102</pose>
+          </waypoint>
+          <waypoint>
+            <time>70.0</time>
+            <pose>15.89 -0.00 -3.00 0.000 0.000 3.105</pose>
+          </waypoint>
+          <waypoint>
+            <time>71.0</time>
+            <pose>15.90 0.02 -3.00 0.000 0.000 3.108</pose>
+          </waypoint>
+          <waypoint>
+            <time>72.0</time>
+            <pose>15.91 0.03 -3.00 0.000 0.000 3.111</pose>
+          </waypoint>
+          <waypoint>
+            <time>73.0</time>
+            <pose>15.92 0.05 -3.00 0.000 0.000 3.114</pose>
+          </waypoint>
+          <waypoint>
+            <time>74.0</time>
+            <pose>15.93 0.06 -3.00 0.000 0.000 3.118</pose>
+          </waypoint>
+          <waypoint>
+            <time>75.0</time>
+            <pose>15.94 0.07 -3.00 0.000 0.000 3.122</pose>
+          </waypoint>
+          <waypoint>
+            <time>76.0</time>
+            <pose>15.95 0.08 -3.00 0.000 0.000 3.126</pose>
+          </waypoint>
+          <waypoint>
+            <time>77.0</time>
+            <pose>15.96 0.09 -3.00 0.000 0.000 3.129</pose>
+          </waypoint>
+          <waypoint>
+            <time>78.0</time>
+            <pose>15.98 0.10 -3.00 0.000 0.000 3.133</pose>
+          </waypoint>
+          <waypoint>
+            <time>79.0</time>
+            <pose>15.99 0.10 -3.00 0.000 0.000 3.138</pose>
+          </waypoint>
+        </trajectory>
+      </script>
+    </actor>
+
+    <!-- Obstacle: Stationary Research Submarine on Leg 3 (x=8.0, y=-8.0, z=-3.0 directly on ROV survey line at depth 3.0m) -->
+    <include>
+      <uri>model://research_submarine</uri>
+      <name>research_submarine</name>
+      <pose>8.0 -8.0 -3.0 0 0 3.14159</pose>
+    </include>
+  </world>
+</sdf>

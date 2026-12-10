@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Lightweight wrapper to run the Python mission_runner script without the .py suffix
+DIR="$(dirname "${BASH_SOURCE[0]}")"
+exec "${DIR}/mission_runner.py" "$@"

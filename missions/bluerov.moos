@@ -1,0 +1,183 @@
+// =======================================================
+// MOOS Configuration for BlueROV2 Simulation & Project
+// Community: bluerov
+// =======================================================
+
+ServerHost = localhost
+ServerPort = 9000
+Community  = bluerov
+
+// BMKG Pelabuhan Perikanan Pantai (PPP) Sadeng, Gunungkidul Datum Coordinates
+LatOrigin  = -8.190439
+LongOrigin = 110.798392
+
+// -------------------------------------------------------
+// Antler configuration block
+// -------------------------------------------------------
+ProcessConfig = ANTLER
+{
+  MSBetweenLaunches = 200
+
+  Run = MOOSDB          @ NewConsole = false
+  Run = pHelmIvP        @ NewConsole = false
+  Run = pObstacleMgr    @ NewConsole = false
+}
+
+// -------------------------------------------------------
+// MOOSDB configuration block
+// -------------------------------------------------------
+ProcessConfig = MOOSDB
+{
+  AppTick   = 10
+  CommsTick = 10
+}
+
+// -------------------------------------------------------
+// pMarineViewer configuration block
+// -------------------------------------------------------
+ProcessConfig = pMarineViewer
+{
+  AppTick    = 4
+  CommsTick  = 4
+
+  tiff_file            = pantai_sadeng.tif
+  tiff_file_b          = Default.tif
+  set_pan_x            = 11
+  set_pan_y            = -50
+  zoom                 = 3.2
+  vehicles_shape_scale = 1.4
+  vehicle_shape_scale  = 1.4
+  vehicles_name_mode   = names
+  vehicles_active_color   = yellow
+  vehicles_inactive_color = yellow
+  datum_viewable          = false
+  marker_viewable_all     = true
+  marker_viewable_labels  = false
+  polygon_viewable_all    = true
+  polygon_viewable_labels = false
+  hash_viewable           = false
+  trails_viewable         = true
+  trails_color            = white
+  trails_point_size       = 3
+  trails_length           = 500
+  seglist_viewable_all    = true
+  seglist_viewable_labels = false
+  stale_report_thresh     = 300
+  stale_remove_thresh     = 300
+  point_viewable_labels   = false
+  infocast_viewable       = false
+  appcast_viewable        = false
+
+  // =====================================================
+  // Control Buttons: 4 Core Modes (MANUAL, HOLD, 
+  // AUTO_PRESISI, AUTO_FAST) - Guaranteed 100% visible
+  // =====================================================
+  button_one   = MANUAL        # DEPLOY=false # MOOS_MANUAL_OVERRIDE=true # HOLD=false # HOLD_3D=false # GOTO_ACTIVE=false
+  button_two   = HOLD          # DEPLOY=false # MOOS_MANUAL_OVERRIDE=true # HOLD=true  # HOLD_3D=true  # GOTO_ACTIVE=false
+  button_three = AUTO_PRESISI  # DEPLOY=true  # MOOS_MANUAL_OVERRIDE=false # FAST=false # AVOID=true # HOLD=false # HOLD_3D=false # RETURN=false # LOITER=false # SURVEY_DONE=false # GOTO_ACTIVE=false # WAYPOINT_SURVEY_UPDATES="points=24,0:24,-8:0,-8:0,0 # repeat=0"
+  button_four  = AUTO_FAST     # DEPLOY=true  # MOOS_MANUAL_OVERRIDE=false # FAST=true  # AVOID=true # HOLD=false # HOLD_3D=false # RETURN=false # LOITER=false # SURVEY_DONE=false # GOTO_ACTIVE=false # WAYPOINT_SURVEY_UPDATES="points=24,0:24,-8:0,-8:0,0 # repeat=0"
+
+  action = RESET_BOX # DEPLOY=true # MOOS_MANUAL_OVERRIDE=false # SURVEY_DONE=false # GOTO_ACTIVE=false # HOLD=false # HOLD_3D=false # RETURN=false # LOITER=false # WAYPOINT_SURVEY_UPDATES="points=24,0:24,-8:0,-8:0,0 # repeat=0"
+  action = LOOP_PATROL # DEPLOY=true # MOOS_MANUAL_OVERRIDE=false # SURVEY_DONE=false # GOTO_ACTIVE=false # HOLD=false # HOLD_3D=false # RETURN=false # LOITER=false # WAYPOINT_SURVEY_UPDATES="points=24,0:24,-8:0,-8:0,0 # repeat=forever"
+  action = RETURN=true # LOITER=false # HOLD=false # HOLD_3D=false # SURVEY_DONE=false # GOTO_ACTIVE=false
+  action = DEPLOY=true # MOOS_MANUAL_OVERRIDE=false
+  action = DEPLOY=false # MOOS_MANUAL_OVERRIDE=true
+  action = HOLD=true # DEPLOY=false # MOOS_MANUAL_OVERRIDE=true
+  action = HOLD=false
+  action = AVOID=true
+  action = AVOID=false
+  // [NEW FEATURE: 3D DIVE-UNDER] Quick Toggle Actions
+  action = DIVE_UNDER=true
+  action = DIVE_UNDER=false
+  action = HAPUS_SEMUA_DUMMY # CLEAR_DUMMY_OBSTACLES=true
+
+  // =====================================================
+  // MOOS-Scope Variables (Menu MOOS-Scope di baris atas pMarineViewer)
+  // =====================================================
+  scope = NAV_X
+  scope = NAV_Y
+  scope = NAV_DEPTH
+  scope = NAV_SPEED
+  scope = NAV_HEADING
+  scope = DESIRED_HEADING
+  scope = DESIRED_SPEED
+  scope = DESIRED_DEPTH
+  scope = OBSTACLE_ALERT
+  scope = DUMMY_OBSTACLE
+  scope = INSERT_SURVEY_WAYPOINT
+  scope = GOTO_UPDATES
+  scope = ROV_AVOIDING
+  scope = MODE
+  scope = MANTRA_CMD_VEL_YAW
+  scope = MANTRA_ADAPTIVE_DISTURBANCE
+  scope = MANTRA_CORNER_SPEED
+  scope = MANTRA_COUNTER_RUDDER
+  // [NEW FEATURE: 3D DIVE-UNDER] Telemetry Scopes
+  scope = DIVE_UNDER_STATUS
+  scope = DIVE_UNDER_CLEARANCE
+  scope = DIVE_UNDER_TARGET_DEPTH
+
+  // =====================================================
+  // Interactive Mouse Actions (Klik Kanan & Kiri pada peta pMarineViewer)
+  // =====================================================
+  left_context[1_Tuju_Titik_Langsung]      = GOTO_UPDATES=point=$(XPOS),$(YPOS) # GOTO_ACTIVE=true # DEPLOY=true # MOOS_MANUAL_OVERRIDE=false
+  left_context[2_Sisipkan_Waypoint_Survei] = INSERT_SURVEY_WAYPOINT=x=$(XPOS),y=$(YPOS)
+  right_context[1_Buat_Rintangan_Dummy]    = DUMMY_OBSTACLE=x=$(XPOS),y=$(YPOS)
+  right_context[2_Hapus_Semua_Rintangan]   = CLEAR_DUMMY_OBSTACLES=true
+}
+
+// -------------------------------------------------------
+// pNodeReporter configuration block
+// -------------------------------------------------------
+ProcessConfig = pNodeReporter
+{
+  AppTick     = 4
+  CommsTick   = 4
+
+  platform_type   = uuv
+  platform_length = 1.5
+  platform_color  = red
+}
+
+// -------------------------------------------------------
+// pObstacleMgr configuration block (Native MOOS-IvP)
+// -------------------------------------------------------
+ProcessConfig = pObstacleMgr
+{
+  AppTick   = 4
+  CommsTick = 4
+
+  point_var = TRACKED_FEATURE
+
+  // 1. Paus Biru Megafauna (Leg 1 corridor, centered at x=16.0, y=0.0, z=-3.0)
+  given_obstacle = pts={13.0,-1.6:19.0,-1.6:19.0,1.6:13.0,1.6},label=Paus_Biru
+
+  // 2. Kapal Selam Riset (Leg 3 corridor, x=8.0, y=-8.0) — Rasio 2.4m x 1.2m
+  given_obstacle = pts={6.8,-8.6:9.2,-8.6:9.2,-7.4:6.8,-7.4},label=Kapal_Selam
+
+  post_dist_to_polys = true
+  post_view_polys    = false
+  obstacles_color    = orange
+
+  alert_range        = 25.0
+  ignore_range       = 35.0
+  given_max_duration = 100000
+}
+
+// -------------------------------------------------------
+// pHelmIvP configuration block
+// -------------------------------------------------------
+ProcessConfig = pHelmIvP
+{
+  AppTick    = 4
+  CommsTick  = 4
+
+  ok_skew      = any
+  Behaviors    = bluerov.bhv
+  Verbose      = false
+  Domain       = course:0:359:360
+  Domain       = speed:0:1.5:16
+  Domain       = depth:0:10:21
+
+  goals_mandatory = false
+}

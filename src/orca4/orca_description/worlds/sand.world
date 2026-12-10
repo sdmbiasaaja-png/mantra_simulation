@@ -1,0 +1,162 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="sand">
+
+    <!-- Base Gazebo plugins -->
+    <plugin
+        filename="gz-sim-physics-system"
+        name="gz::sim::systems::Physics">
+    </plugin>
+    <plugin
+        filename="gz-sim-user-commands-system"
+        name="gz::sim::systems::UserCommands">
+    </plugin>
+    <plugin
+        filename="gz-sim-scene-broadcaster-system"
+        name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+    <plugin
+        filename="gz-sim-sensors-system"
+        name="gz::sim::systems::Sensors">
+<!--      <render_engine>ogre</render_engine>-->
+    </plugin>
+
+    <!-- IMU plugin manages all IMU sensors -->
+    <plugin
+        filename="libgz-sim-imu-system.so"
+        name="gz::sim::systems::Imu">
+    </plugin>
+
+    <!-- Buoyancy plugin manages buoyancy for all models -->
+    <plugin
+        filename="gz-sim-buoyancy-system"
+        name="gz::sim::systems::Buoyancy">
+      <!-- Fluid density is 1 (air) above 0 and 1000 (water) below 0 -->
+      <graded_buoyancy>
+        <default_density>1000</default_density>
+        <density_change>
+          <above_depth>0</above_depth>
+          <density>1</density>
+        </density_change>
+      </graded_buoyancy>
+      <!-- Enable by model name -->
+      <enable>orca4</enable>
+    </plugin>
+
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Sun</uri>
+    </include>
+
+    <include>
+     <uri>model://sand_heightmap</uri>
+     <pose>0 7 -10 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://orca4</uri>
+      <pose>0 0 -0.2 0 0 0</pose>
+    </include>
+
+    <include>
+     <uri>model://axes</uri>
+     <pose>0 0 0.2 0 0 0</pose>
+    </include>
+
+    <!-- Pipeline inspection route props -->
+    <model name="pipe_segment_1"><static>true</static>
+      <pose>4 -3 -9.5 0 1.5707963 -0.6435011</pose>
+      <link name="link"><visual name="visual"><geometry><cylinder><radius>0.3</radius><length>10.0</length></cylinder></geometry>
+        <material><ambient>0.55 0.27 0.07 1</ambient><diffuse>0.55 0.27 0.07 1</diffuse></material></visual>
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>10.0</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="pipe_segment_2"><static>true</static>
+      <pose>12 -6 -9.5 0 1.5707963 0</pose>
+      <link name="link"><visual name="visual"><geometry><cylinder><radius>0.3</radius><length>8.0</length></cylinder></geometry>
+        <material><ambient>0.55 0.27 0.07 1</ambient><diffuse>0.55 0.27 0.07 1</diffuse></material></visual>
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>8.0</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="pipe_segment_3"><static>true</static>
+      <pose>20 -6 -9.5 0 1.5707963 0</pose>
+      <link name="link"><visual name="visual"><geometry><cylinder><radius>0.3</radius><length>8.0</length></cylinder></geometry>
+        <material><ambient>0.55 0.27 0.07 1</ambient><diffuse>0.55 0.27 0.07 1</diffuse></material></visual>
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>8.0</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="pipe_segment_4"><static>true</static>
+      <pose>24 -10 -9.5 0 1.5707963 -1.5707963</pose>
+      <link name="link"><visual name="visual"><geometry><cylinder><radius>0.3</radius><length>8.0</length></cylinder></geometry>
+        <material><ambient>0.55 0.27 0.07 1</ambient><diffuse>0.55 0.27 0.07 1</diffuse></material></visual>
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>8.0</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="pipe_segment_5"><static>true</static>
+      <pose>20 -14 -9.5 0 1.5707963 3.1415927</pose>
+      <link name="link"><visual name="visual"><geometry><cylinder><radius>0.3</radius><length>8.0</length></cylinder></geometry>
+        <material><ambient>0.55 0.27 0.07 1</ambient><diffuse>0.55 0.27 0.07 1</diffuse></material></visual>
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>8.0</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="pipe_segment_6"><static>true</static>
+      <pose>12 -14 -9.5 0 1.5707963 3.1415927</pose>
+      <link name="link"><visual name="visual"><geometry><cylinder><radius>0.3</radius><length>8.0</length></cylinder></geometry>
+        <material><ambient>0.55 0.27 0.07 1</ambient><diffuse>0.55 0.27 0.07 1</diffuse></material></visual>
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>8.0</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <!-- Pipe elbow joints (smooth the connections) -->
+    <model name="pipe_elbow_1"><static>true</static><pose>8 -6 -9.5 0 0 0</pose>
+      <link name="link"><visual name="visual"><geometry><sphere><radius>0.32</radius></sphere></geometry>
+        <material><ambient>0.5 0.24 0.05 1</ambient><diffuse>0.5 0.24 0.05 1</diffuse><specular>0.3 0.3 0.3 1</specular></material></visual></link>
+    </model>
+    <model name="pipe_elbow_2"><static>true</static><pose>16 -6 -9.5 0 0 0</pose>
+      <link name="link"><visual name="visual"><geometry><sphere><radius>0.32</radius></sphere></geometry>
+        <material><ambient>0.5 0.24 0.05 1</ambient><diffuse>0.5 0.24 0.05 1</diffuse><specular>0.3 0.3 0.3 1</specular></material></visual></link>
+    </model>
+    <model name="pipe_elbow_3"><static>true</static><pose>24 -6 -9.5 0 0 0</pose>
+      <link name="link"><visual name="visual"><geometry><sphere><radius>0.32</radius></sphere></geometry>
+        <material><ambient>0.5 0.24 0.05 1</ambient><diffuse>0.5 0.24 0.05 1</diffuse><specular>0.3 0.3 0.3 1</specular></material></visual></link>
+    </model>
+    <model name="pipe_elbow_4"><static>true</static><pose>24 -14 -9.5 0 0 0</pose>
+      <link name="link"><visual name="visual"><geometry><sphere><radius>0.32</radius></sphere></geometry>
+        <material><ambient>0.5 0.24 0.05 1</ambient><diffuse>0.5 0.24 0.05 1</diffuse><specular>0.3 0.3 0.3 1</specular></material></visual></link>
+    </model>
+    <model name="pipe_elbow_5"><static>true</static><pose>16 -14 -9.5 0 0 0</pose>
+      <link name="link"><visual name="visual"><geometry><sphere><radius>0.32</radius></sphere></geometry>
+        <material><ambient>0.5 0.24 0.05 1</ambient><diffuse>0.5 0.24 0.05 1</diffuse><specular>0.3 0.3 0.3 1</specular></material></visual></link>
+    </model>
+
+    <!-- Rocks & coral scattered for underwater texture -->
+    <model name="rock_1"><static>true</static><pose>6 -2 -9.7 0.3 0.2 0.5</pose>
+      <link name="link"><visual name="visual"><geometry><sphere><radius>0.4</radius></sphere></geometry>
+        <material><ambient>0.3 0.3 0.32 1</ambient><diffuse>0.3 0.3 0.32 1</diffuse></material></visual></link>
+    </model>
+    <model name="rock_2"><static>true</static><pose>14 -9 -9.7 0.1 0.4 1.1</pose>
+      <link name="link"><visual name="visual"><geometry><sphere><radius>0.55</radius></sphere></geometry>
+        <material><ambient>0.28 0.28 0.3 1</ambient><diffuse>0.28 0.28 0.3 1</diffuse></material></visual></link>
+    </model>
+    <model name="rock_3"><static>true</static><pose>22 -16 -9.6 0.2 0.1 2.0</pose>
+      <link name="link"><visual name="visual"><geometry><sphere><radius>0.35</radius></sphere></geometry>
+        <material><ambient>0.32 0.3 0.28 1</ambient><diffuse>0.32 0.3 0.28 1</diffuse></material></visual></link>
+    </model>
+    <model name="coral_1"><static>true</static><pose>10 -4 -9.6 0 0 0</pose>
+      <link name="link"><visual name="visual"><geometry><cone><radius>0.25</radius><length>0.7</length></cone></geometry>
+        <material><ambient>0.8 0.35 0.2 1</ambient><diffuse>0.8 0.35 0.2 1</diffuse></material></visual></link>
+    </model>
+    <model name="coral_2"><static>true</static><pose>18 -12 -9.6 0 0 0</pose>
+      <link name="link"><visual name="visual"><geometry><cone><radius>0.2</radius><length>0.5</length></cone></geometry>
+        <material><ambient>0.75 0.3 0.5 1</ambient><diffuse>0.75 0.3 0.5 1</diffuse></material></visual></link>
+    </model>
+
+    <!-- Corrosion patches on pipe (replaces floating anomaly balls) -->
+    <model name="corrosion_patch_1"><static>true</static><pose>16 -6 -9.15 0 1.5707963 0</pose>
+      <link name="link"><visual name="visual"><geometry><cylinder><radius>0.33</radius><length>0.05</length></cylinder></geometry>
+        <material><ambient>0.55 0.15 0.05 1</ambient><diffuse>0.55 0.15 0.05 1</diffuse><emissive>0.2 0.02 0 1</emissive></material></visual></link>
+    </model>
+    <model name="corrosion_patch_2"><static>true</static><pose>16 -14 -9.15 0 1.5707963 0</pose>
+      <link name="link"><visual name="visual"><geometry><cylinder><radius>0.33</radius><length>0.05</length></cylinder></geometry>
+        <material><ambient>0.55 0.15 0.05 1</ambient><diffuse>0.55 0.15 0.05 1</diffuse><emissive>0.2 0.02 0 1</emissive></material></visual></link>
+    </model>
+  </world>
+</sdf>
