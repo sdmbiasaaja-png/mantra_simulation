@@ -209,6 +209,9 @@ class Ros2MoosBridge(Node):
         self._fossen_plant = None
         self._lqri_ctrl = None
         self._ff_lqri_ctrl = None
+        self.estop_active = False
+        self._last_aw_active = False
+        self._last_tau_sat_ratio = 0.0
         self._init_benchmark_controllers()
         self.dive_under_status = "IDLE"  # IDLE, OVER_PASS, UNDER_PASS_DIVING, UNDER_PASS, LATERAL_BYPASS, RECOVERING
         self.dive_under_clearance = 0.0
@@ -332,6 +335,7 @@ class Ros2MoosBridge(Node):
         self.target_depth_pub = self.create_publisher(Float64, '/control/target_depth', 10)
         self.create_subscription(Float64, '/control/target_speed', self.target_speed_cb, 10)
         self.create_subscription(String, '/control/controller_type', self.controller_type_cb, 10)
+        self.create_subscription(Bool, '/control/estop', self.estop_cb, 10)
 
         # Dynamic Blue Whale Tracking (directly on Leg 1 at depth 3.0m)
         self.whale_x = 16.0
@@ -415,6 +419,24 @@ class Ros2MoosBridge(Node):
 
     def controller_type_cb(self, msg: String):
         self.set_controller_type(msg.data)
+
+    def estop_cb(self, msg: Bool):
+        active = bool(msg.data)
+        self.estop_active = active
+        self.autonomous_mode = False
+        self.hold_3d_mode = False
+        self.goto_active = False
+        self._last_received_mode = 'MANUAL'
+        self._last_aw_active = False
+        self._last_tau_sat_ratio = 0.0
+        self.cmd_pub.publish(Twist())
+        if active and self.moos_connected:
+            try:
+                t_now = pymoos.time()
+                self.moos.notify('MOOS_MANUAL_OVERRIDE', 'true', t_now)
+                self.moos.notify('DEPLOY', 'false', t_now)
+            except Exception:
+                pass
 
     def avoidance_cb(self, msg: Bool):
         self.avoidance_enabled = msg.data
@@ -1571,6 +1593,13 @@ class Ros2MoosBridge(Node):
                     except Exception as e:
                         self.get_logger().warn(f"⚠️ Gagal menyisipkan titik survei dari '{val_str}': {e}")
 
+        if getattr(self, 'estop_active', False):
+            self.autonomous_mode = False
+            self.hold_3d_mode = False
+            self.cmd_pub.publish(Twist())
+            self.publish_telemetry(0.0, 0.0, 0.0, 0.0)
+            return
+
         if not self.autonomous_mode:
             # Tetap publish telemetry agar PID Tuner & Dashboard selalu ter-update secara real-time
             heading_err = 0.0
@@ -2019,6 +2048,10 @@ class Ros2MoosBridge(Node):
         # =========================================================================
         # OPTIONAL LIVE 6-DOF MIMO LQR-I / PROPOSED FF + LQR-I ARCHITECTURE
         # =========================================================================
+        if getattr(self, 'controller_type', 'PID') not in ('LQRI', 'FF_LQRI'):
+            self._last_aw_active = False
+            self._last_tau_sat_ratio = min(1.0, max(abs(fwd_speed) / max(0.25, self.max_speed), abs(yaw_rate_clamped) / max(0.25, self.max_yaw_rate)))
+
         if (
             getattr(self, 'controller_type', 'PID') in ('LQRI', 'FF_LQRI')
             and self._fossen_plant is not None
@@ -2167,6 +2200,8 @@ class Ros2MoosBridge(Node):
         # Actuator saturation bounds (BlueROV2 Heavy 8x T200 physical envelope) + back-calculation anti-windup
         tau_bounds = np.array([113.1, 113.1, 160.0, 34.9, 19.2, 30.2], dtype=float)
         tau_sat = np.clip(tau_cmd, -tau_bounds, tau_bounds)
+        self._last_tau_sat_ratio = float(min(1.0, np.max(np.abs(tau_cmd) / tau_bounds)))
+        self._last_aw_active = bool((not avoiding_now) and np.any(np.abs(tau_cmd - tau_sat) > 1e-3))
         if not avoiding_now:
             ctrl.update_anti_windup(tau_sat, tau_cmd)
 
@@ -2300,6 +2335,9 @@ class Ros2MoosBridge(Node):
             'time': now,
             'mode': active_mode_str,
             'controller_type': getattr(self, 'controller_type', 'PID'),
+            'estop_active': bool(getattr(self, 'estop_active', False)),
+            'aw_active': bool(getattr(self, '_last_aw_active', False)),
+            'tau_sat_ratio': round(float(getattr(self, '_last_tau_sat_ratio', 0.0)), 3),
             'sadeng_active': bool(getattr(self, 'sadeng_current_active', False)),
             'autonomous': self.autonomous_mode,
             'fast_auto_mode': self.fast_auto_mode,

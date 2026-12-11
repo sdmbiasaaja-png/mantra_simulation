@@ -3155,7 +3155,7 @@ class WaypointTurningGraphicWidget(QWidget):
         tx = int(wp_x + 36.0)
         p.setFont(QFont("Share Tech Mono", 8, QFont.Bold))
         p.setPen(QColor("#38BDF8"))
-        p.drawText(tx, 16, "/// MEKANISME BELOK WAYPOINT (MOOS-IvP DUBINS CAPTURE)")
+        p.drawText(tx, 16, "MEKANISME BELOK WAYPOINT (MOOS-IvP DUBINS CAPTURE)")
 
         p.setFont(QFont("Share Tech Mono", 7, QFont.Normal))
         lines = [
@@ -3271,7 +3271,7 @@ class Mantra3DViewContainer(QWidget):
         nav_l = QVBoxLayout(self.nav_card)
         nav_l.setContentsMargins(6, 4, 6, 4)
         nav_l.setSpacing(2)
-        lbl_nav_title = QLabel("/// NAVIGATION HUD")
+        lbl_nav_title = QLabel("NAVIGATION HUD")
         lbl_nav_title.setStyleSheet("color: #38BDF8; font-size: 8.5px; font-weight: bold; font-family: 'Share Tech Mono', monospace;")
         self.lbl_nav_pos = QLabel("LAT: -8.190439°  LON: 110.798392°")
         self.lbl_nav_pos.setStyleSheet("color: #E2E8F0; font-size: 8px; font-family: 'Share Tech Mono', monospace;")
@@ -3297,7 +3297,7 @@ class Mantra3DViewContainer(QWidget):
         imu_l = QVBoxLayout(self.imu_card)
         imu_l.setContentsMargins(6, 4, 6, 4)
         imu_l.setSpacing(2)
-        lbl_imu_title = QLabel("/// ATTITUDE & IMU HUD")
+        lbl_imu_title = QLabel("ATTITUDE & IMU HUD")
         lbl_imu_title.setStyleSheet("color: #818CF8; font-size: 8.5px; font-weight: bold; font-family: 'Share Tech Mono', monospace;")
         self.lbl_imu_att = QLabel("ROL: +0.0°  PIT: +0.0°  YAW: 090.0°")
         self.lbl_imu_att.setStyleSheet("color: #E2E8F0; font-size: 8px; font-family: 'Share Tech Mono', monospace;")
@@ -3330,7 +3330,7 @@ class Mantra3DViewContainer(QWidget):
 
         wp_head_row = QHBoxLayout()
         wp_head_row.setSpacing(4)
-        lbl_wp_title = QLabel("/// [WP-01] WAYPOINT CORNER ROUNDING MECHANISM (DUBINS FILLET)")
+        lbl_wp_title = QLabel("WAYPOINT CORNER ROUNDING MECHANISM (DUBINS FILLET)")
         lbl_wp_title.setStyleSheet("color: #38BDF8; font-size: 8.5px; font-weight: bold; font-family: 'Share Tech Mono', monospace;")
         wp_head_row.addWidget(lbl_wp_title)
         wp_head_row.addStretch(1)
@@ -3372,8 +3372,8 @@ class Mantra3DViewContainer(QWidget):
             s_l.setContentsMargins(10, 10, 10, 10)
             s_l.setSpacing(8)
 
-            self.lbl_stitle = QLabel("/// DIGITAL TWIN TELEMETRY")
-            self.lbl_stitle.setStyleSheet("color: #00FFFF; font-size: 11px; font-weight: bold; font-family: 'Share Tech Mono', monospace;")
+            self.lbl_stitle = QLabel("DIGITAL TWIN TELEMETRY")
+            self.lbl_stitle.setStyleSheet("color: #E5E7EB; font-size: 11px; font-weight: bold; font-family: 'JetBrains Mono', monospace;")
             s_l.addWidget(self.lbl_stitle)
 
             self.att_box = QFrame()
@@ -3394,8 +3394,8 @@ class Mantra3DViewContainer(QWidget):
             att_l.addWidget(self.lbl_att4)
             s_l.addWidget(self.att_box)
 
-            self.lbl_ttitle = QLabel("/// T200 PROPULSION MATRIX")
-            self.lbl_ttitle.setStyleSheet("color: #00FFFF; font-size: 10.5px; font-weight: bold; font-family: 'Share Tech Mono', monospace; margin-top: 4px;")
+            self.lbl_ttitle = QLabel("T200 PROPULSION MATRIX")
+            self.lbl_ttitle.setStyleSheet("color: #E5E7EB; font-size: 10.5px; font-weight: bold; font-family: 'JetBrains Mono', monospace; margin-top: 4px;")
             s_l.addWidget(self.lbl_ttitle)
 
             self.t_box = QFrame()

@@ -43,6 +43,7 @@ class ControlArbiter(Node):
         self._state_stale_warned = False
         self.hold_active = False
         self.hold_3d_active = False
+        self.estop_active = False
 
         self.manual_message = None
         self.autonomous_message = None
@@ -111,6 +112,9 @@ class ControlArbiter(Node):
         self.create_subscription(
             Bool, '/control/hold_3d',
             self.hold_3d_callback, 10)
+        self.create_subscription(
+            Bool, '/control/estop',
+            self.estop_callback, 10)
         self.create_subscription(
             String, '/control/mode_request',
             self.mode_request_callback, 10)
@@ -371,7 +375,48 @@ class ControlArbiter(Node):
         except Exception:
             pass
 
+    def estop_callback(self, message: Bool):
+        if bool(message.data):
+            self.estop_active = True
+            self.autonomous = False
+            self.hold_active = False
+            self.hold_3d_active = False
+            self.hold_setpoint_locked = False
+            self.manual_message = None
+            self.manual_time = None
+            self.autonomous_message = None
+            self.autonomous_time = None
+            self.avoidance_message = None
+            self.avoidance_time = None
+            self.reset_hold_pid()
+            self.call_conn(False)
+            self.publisher.publish(self.neutral_message())
+            mode_msg = String()
+            mode_msg.data = 'MANUAL'
+            self.mode_publisher.publish(mode_msg)
+            self.get_logger().error('🛑 [E-STOP LATCHED] Emergency stop engaged! Forcing neutral 1500 us PWM & MANUAL.')
+        else:
+            if getattr(self, 'estop_active', False):
+                self.get_logger().info('✅ [E-STOP RESET] Emergency stop latch released -> Safe DISARMED / MANUAL.')
+            self.estop_active = False
+            self.autonomous = False
+            self.hold_active = False
+            self.hold_3d_active = False
+            self.hold_setpoint_locked = False
+            self.manual_message = None
+            self.manual_time = None
+            self.autonomous_message = None
+            self.autonomous_time = None
+            self.reset_hold_pid()
+            self.publisher.publish(self.neutral_message())
+            mode_msg = String()
+            mode_msg.data = 'MANUAL'
+            self.mode_publisher.publish(mode_msg)
+
     def mode_request_callback(self, message: String):
+        if getattr(self, 'estop_active', False):
+            self.get_logger().warn('🛑 [ARBITER] Ignoring mode_request while E-STOP latch is active.')
+            return
         now_sec = self.get_clock().now().nanoseconds / 1e9
         raw = message.data.strip()
         req = raw.upper()
@@ -448,6 +493,8 @@ class ControlArbiter(Node):
             print(f'\n🎯 [ARBITER] >>> MODE SWITCHED TO: AUTO_PRESISI (0.60 m/s Precision) <<<\n', flush=True)
 
     def hold_3d_callback(self, message: Bool):
+        if getattr(self, 'estop_active', False):
+            return
         if message.data and not getattr(self, 'hold_active', False):
             self.hold_active = True
             self.hold_3d_active = True
@@ -503,6 +550,10 @@ class ControlArbiter(Node):
         self._state_stale_warned = False
 
     def set_autonomous(self, request, response):
+        if getattr(self, 'estop_active', False) and request.data:
+            response.success = False
+            response.message = 'estop_latched'
+            return response
         self.autonomous = request.data
         if not self.autonomous:
             self.hold_active = False
@@ -662,6 +713,16 @@ class ControlArbiter(Node):
         return msg
 
     def publish_control(self):
+        if getattr(self, 'estop_active', False):
+            self.autonomous = False
+            self.hold_active = False
+            self.hold_3d_active = False
+            self.reset_hold_pid()
+            self.publisher.publish(self.neutral_message())
+            mode = String()
+            mode.data = 'MANUAL'
+            self.mode_publisher.publish(mode)
+            return
         now = self.get_clock().now()
         mono_now = time.monotonic()
         if self.last_state_mono is None or (mono_now - self.last_state_mono) > self.state_timeout_sec:

@@ -20,5 +20,5 @@ source /opt/ros/humble/setup.bash
 source "${WS_DIR}/install/setup.bash"
 export ROS_LOCALHOST_ONLY="${ROS_LOCALHOST_ONLY:-1}"
 
-echo "Launching ArduSub PID Tuner GUI in a standalone application window..."
-exec python3 "${WS_DIR}/pid_tuner.py" "$@"
+echo "Launching MANTRA ROV Offshore Control Console (default --mode sim, pass --mode real for hardware)..."
+exec python3 "${WS_DIR}/dashboard_control.py" "$@"
