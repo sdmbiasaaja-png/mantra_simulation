@@ -175,7 +175,8 @@ class ContextualLawPanel(SectionCard):
 
         hold_btns = QHBoxLayout()
         hold_btns.setSpacing(4)
-        btn_apply_hold = QPushButton("Apply Hold Gains")
+        btn_apply_hold = QPushButton("Apply Hold")
+        btn_apply_hold.setToolTip("Apply hold gains")
         btn_apply_hold.clicked.connect(self.applyHoldPidRequested.emit)
         btn_sadeng_hold = QPushButton("Sadeng Preset")
         btn_sadeng_hold.clicked.connect(self.loadSadengHoldRequested.emit)
@@ -189,9 +190,11 @@ class ContextualLawPanel(SectionCard):
         preset_row.setSpacing(4)
         btn_def = QPushButton("Defaults")
         btn_def.clicked.connect(self.restoreDefaultsRequested.emit)
-        btn_load = QPushButton("Load JSON")
+        btn_load = QPushButton("Load")
+        btn_load.setToolTip("Load PID preset from JSON")
         btn_load.clicked.connect(self.loadPresetRequested.emit)
-        btn_save = QPushButton("Save JSON")
+        btn_save = QPushButton("Save")
+        btn_save.setToolTip("Save PID preset to JSON")
         btn_save.clicked.connect(self.savePresetRequested.emit)
         preset_row.addWidget(btn_def)
         preset_row.addWidget(btn_load)
@@ -222,7 +225,8 @@ class ContextualLawPanel(SectionCard):
 
         l_tt = QLabel("Anti-Windup Tt:")
         l_tt.setProperty("role", "field_label")
-        self.lbl_tt_val = QLabel("1.0 s (Blind Current)")
+        self.lbl_tt_val = QLabel("1.0 s")
+        self.lbl_tt_val.setToolTip("Anti-windup Tt: 1.0 s (Blind Current)")
         self.lbl_tt_val.setProperty("role", "mono_readout")
         grid_meta.addWidget(l_tt, 1, 0)
         grid_meta.addWidget(self.lbl_tt_val, 1, 1)
@@ -256,8 +260,9 @@ class ContextualLawPanel(SectionCard):
         self.btn_ff_toggle.clicked.connect(self._on_ff_clicked)
         lqri_lay.addWidget(self.btn_ff_toggle)
 
-        self.lbl_lqri_dispatch = QLabel("Active Dispatch: FF + LQR-I (18-State)")
+        self.lbl_lqri_dispatch = QLabel("Requested Dispatch: FF + LQR-I (18-State)")
         self.lbl_lqri_dispatch.setProperty("role", "mono_readout")
+        self.lbl_lqri_dispatch.setWordWrap(True)
         lqri_lay.addWidget(self.lbl_lqri_dispatch)
         lqri_lay.addStretch(1)
 
@@ -304,11 +309,11 @@ class ContextualLawPanel(SectionCard):
         if self.ff_enabled:
             self.btn_ff_toggle.setText("Fossen Feedforward (FF): ON")
             set_variant(self.btn_ff_toggle, "active")
-            self.lbl_lqri_dispatch.setText("Active Dispatch: FF + LQR-I (18-State)")
+            self.lbl_lqri_dispatch.setText("Requested Dispatch: FF + LQR-I (18-State)")
         else:
             self.btn_ff_toggle.setText("Fossen Feedforward (FF): OFF")
             set_variant(self.btn_ff_toggle, "default")
-            self.lbl_lqri_dispatch.setText("Active Dispatch: LQR-I (18-State Pure)")
+            self.lbl_lqri_dispatch.setText("Requested Dispatch: LQR-I (18-State Pure)")
         if emit_signal:
             self.ffToggled.emit(self.ff_enabled)
 

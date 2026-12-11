@@ -29,7 +29,11 @@ sys.path.insert(0, os.path.join(WS_ROOT, "src", "orca4", "orca_bringup", "script
 import pytest
 import rclpy
 from mavros_msgs.msg import OverrideRCIn, State
-from PyQt5.QtWidgets import QApplication, QScrollArea
+from PyQt5.QtCore import Qt
+from PyQt5.QtWidgets import (
+    QApplication, QLabel, QPushButton, QScrollArea, QStyle, QStyleOptionButton,
+    QStyleOptionTab, QTabBar, QWidget,
+)
 from std_msgs.msg import Bool, String
 
 import dashboard_control
@@ -397,6 +401,280 @@ def test_real_mode_isolation_dual_theme_and_1080p_zero_scrollbar(qapp):
         finally:
             win_real.close()
             win_sim.close()
+
+
+def _text_fit_errors(win):
+    errors = []
+
+    def check(widget, text, rect, kind):
+        if not text:
+            return
+        if "\n" in text:
+            errors.append(f"{kind}: multiline text requires a separate layout check: {text!r}")
+            return
+        metrics = widget.fontMetrics()
+        width, height = metrics.horizontalAdvance(text), metrics.height()
+        if width > rect.width() or height > rect.height():
+            errors.append(
+                f"{kind} {text!r}: text {width}x{height}, available "
+                f"{rect.width()}x{rect.height()}"
+            )
+
+    for widget in win.findChildren(QWidget):
+        if not widget.isVisible():
+            continue
+        if isinstance(widget, QPushButton):
+            option = QStyleOptionButton()
+            widget.initStyleOption(option)
+            rect = widget.style().subElementRect(QStyle.SE_PushButtonContents, option, widget)
+            if not widget.icon().isNull() or widget.menu() is not None:
+                errors.append(f"button {widget.text()!r}: icon/menu text geometry not supported")
+                continue
+            check(widget, widget.text().replace("&&", "\0").replace("&", "").replace("\0", "&"), rect, "button")
+        elif isinstance(widget, QLabel):
+            text = widget.text()
+            if not text or widget.wordWrap():
+                continue
+            if widget.textFormat() == Qt.RichText or (
+                widget.textFormat() == Qt.AutoText and Qt.mightBeRichText(text)
+            ):
+                errors.append(f"label {text!r}: rich text requires document layout measurement")
+                continue
+            rect = widget.contentsRect().adjusted(widget.margin(), widget.margin(), -widget.margin(), -widget.margin())
+            indent = widget.indent()
+            if indent < 0:
+                indent = widget.fontMetrics().horizontalAdvance("x") // 2 if widget.frameWidth() else 0
+            if widget.alignment() & (Qt.AlignLeft | Qt.AlignRight):
+                rect.setWidth(max(0, rect.width() - indent))
+            check(widget, text, rect, "label")
+        elif isinstance(widget, QTabBar):
+            for index in range(widget.count()):
+                if not widget.isTabVisible(index):
+                    continue
+                option = QStyleOptionTab()
+                option.initFrom(widget)
+                option.rect = widget.tabRect(index)
+                option.text = widget.tabText(index)
+                option.shape = widget.shape()
+                if index == widget.currentIndex():
+                    option.state |= QStyle.State_Selected
+                rect = widget.style().subElementRect(QStyle.SE_TabBarTabText, option, widget)
+                check(widget, widget.tabText(index).replace("&&", "\0").replace("&", "").replace("\0", "&"), rect, f"tab {index}")
+    return errors
+
+
+@pytest.mark.parametrize("size", [(1920, 1080), (1920, 1016)], ids=["1080p", "1016-client"])
+@pytest.mark.parametrize("op_mode", ["sim", "real"])
+@pytest.mark.parametrize("theme", ["dark", "light"])
+@pytest.mark.parametrize("tab_index", [0, 1, 2])
+def test_cockpit_layout_matrix(qapp, tmp_path, op_mode, theme, tab_index, size):
+    win = dashboard_control.OffshoreControlWindow(
+        op_mode=op_mode, initial_theme=theme, ros_link=FakeRosLink(),
+        blackbox_dir=str(tmp_path),
+    )
+    try:
+        win.tabs.setCurrentIndex(tab_index)
+        win.show()
+        qapp.processEvents()
+        win.resize(*size)
+        qapp.processEvents()
+        assert win.tabs.currentIndex() == tab_index
+        assert (win.width(), win.height()) == size
+        assert not win.left_container.findChildren(QScrollArea)
+        errors = _text_fit_errors(win)
+        if not 345 <= win.left_container.width() <= 360:
+            errors.append(f"Sidebar width {win.left_container.width()} px is outside 345–360 px")
+        for widget in (win.hud_header, win.left_container, win.tabs, win.btn_estop):
+            assert widget.isVisible(), f"{widget} is not visible"
+            parent = widget.parentWidget()
+            while parent is not None and parent is not win:
+                if parent.isVisible():
+                    top_left = widget.mapTo(parent, widget.rect().topLeft())
+                    bottom_right = widget.mapTo(parent, widget.rect().bottomRight())
+                    if not (parent.rect().contains(top_left) and parent.rect().contains(bottom_right)):
+                        errors.append(f"{widget} clipped by {parent} in {op_mode}/{theme}/tab {tab_index}")
+                parent = parent.parentWidget()
+        assert not errors, "Text clipping:\n" + "\n".join(errors)
+    finally:
+        win.close()
+        qapp.processEvents()
+
+
+def test_topbar_feedforward_control(qapp, tmp_path):
+    fake_ros = FakeRosLink()
+    win = dashboard_control.OffshoreControlWindow(
+        op_mode="sim", ros_link=fake_ros, blackbox_dir=str(tmp_path)
+    )
+    try:
+        win.show()
+        win.btn_arch_lqri.click()
+        qapp.processEvents()
+        buttons = [button for button in win.hud_header.findChildren(QPushButton)
+                   if "FF" in button.text().upper() or "FEEDFORWARD" in button.text().upper()]
+        assert len(buttons) == 1, "Expected one feedforward control in the top bar"
+        button = buttons[0]
+        assert button.isVisible() and button.isEnabled()
+        initial = win.law_panel.ff_enabled
+        button.click()
+        assert win.law_panel.ff_enabled is not initial
+        assert fake_ros.law_calls[-1] == ("FF_LQRI" if not initial else "LQRI")
+        button.click()
+        assert win.law_panel.ff_enabled is initial
+        assert fake_ros.law_calls[-1] == ("FF_LQRI" if initial else "LQRI")
+    finally:
+        win.close()
+        qapp.processEvents()
+
+
+@pytest.mark.parametrize("theme", ["dark", "light"])
+def test_ff_controls_bidirectional_sync_and_pid_disabled(qapp, tmp_path, theme):
+    ros = FakeRosLink()
+    win = dashboard_control.OffshoreControlWindow(
+        op_mode="real", initial_theme=theme, ros_link=ros, blackbox_dir=str(tmp_path)
+    )
+    try:
+        win.show()
+        qapp.processEvents()
+        chip = win.btn_ff_chip
+        sidebar = win.law_panel.btn_ff_toggle
+        assert win.active_controller_type == "PID"
+        assert not chip.isEnabled()
+        calls = list(ros.law_calls)
+        chip.click()
+        assert ros.law_calls == calls
+        assert win.active_controller_type == "PID"
+
+        win.btn_arch_lqri.click()
+        assert chip.isEnabled() and sidebar.isVisible()
+        assert win.active_controller_type == "FF_LQRI"
+        assert win.law_panel.ff_enabled and "ON" in chip.text() and "ON" in sidebar.text()
+        sidebar.click()
+        assert not win.law_panel.ff_enabled and not win.ff_enabled
+        assert "OFF" in chip.text() and "OFF" in sidebar.text()
+        assert win.active_controller_type == ros.law_calls[-1] == "LQRI"
+        chip.click()
+        assert win.law_panel.ff_enabled and win.ff_enabled
+        assert "ON" in chip.text() and "ON" in sidebar.text()
+        assert win.active_controller_type == ros.law_calls[-1] == "FF_LQRI"
+        assert "FF + LQR-I" in win.law_panel.lbl_lqri_dispatch.text()
+        win.update_telemetry({"time": 1.0})
+        assert "Law: FF + LQR-I" in win.engineer_panel.lbl_eng_summary.text()
+        win.btn_arch_pid.click()
+        assert win.active_controller_type == "PID" and not chip.isEnabled()
+    finally:
+        win.close()
+        qapp.processEvents()
+
+
+def test_armed_ff_interlock_cancel_confirm_and_return_to_active(qapp, tmp_path):
+    ros = FakeRosLink()
+    win = dashboard_control.OffshoreControlWindow(
+        op_mode="real", ros_link=ros, blackbox_dir=str(tmp_path)
+    )
+    try:
+        win.show()
+        win.btn_arch_lqri.click()
+        win.update_state({"connected": True, "armed": True, "mode": "STABILIZE"})
+        qapp.processEvents()
+        before = list(ros.law_calls)
+        win.btn_ff_chip.click()
+        assert win._pending_backend_law == "LQRI"
+        assert not win.law_interlock_bar.isHidden()
+        assert win.active_controller_type == "FF_LQRI"
+        assert win.ff_enabled and win.law_panel.ff_enabled
+        assert "ON" in win.btn_ff_chip.text() and "ON" in win.law_panel.btn_ff_toggle.text()
+        assert ros.law_calls == before
+        win.btn_cancel_law.click()
+        assert win._pending_backend_law is None and win.law_interlock_bar.isHidden()
+        assert win.active_controller_type == "FF_LQRI" and ros.law_calls == before
+
+        win.law_panel.btn_ff_toggle.click()
+        assert win._pending_backend_law == "LQRI" and ros.law_calls == before
+        win.btn_confirm_law.click()
+        assert win._pending_backend_law is None and win.law_interlock_bar.isHidden()
+        assert win.active_controller_type == ros.law_calls[-1] == "LQRI"
+        assert not win.ff_enabled and not win.law_panel.ff_enabled
+        assert "OFF" in win.btn_ff_chip.text() and "OFF" in win.law_panel.btn_ff_toggle.text()
+
+        before = list(ros.law_calls)
+        win.btn_arch_pid.click()
+        assert win._pending_backend_law == "PID" and ros.law_calls == before
+        win.btn_arch_lqri.click()
+        assert win._pending_backend_law is None and win.law_interlock_bar.isHidden()
+        assert win.active_controller_type == "LQRI" and ros.law_calls == before
+
+        win.btn_arch_pid.click()
+        win.btn_confirm_law.click()
+        assert win.active_controller_type == ros.law_calls[-1] == "PID"
+        assert not win.btn_ff_chip.isEnabled()
+        assert win._pending_backend_law is None and win.law_interlock_bar.isHidden()
+    finally:
+        win.close()
+        qapp.processEvents()
+
+
+@pytest.mark.parametrize("prior_request", [False, True], ids=["backend-unknown", "request-unconfirmed"])
+def test_armed_reselect_optimistic_law_never_broadcasts_without_confirmation(
+    qapp, tmp_path, prior_request
+):
+    ros = FakeRosLink()
+    win = dashboard_control.OffshoreControlWindow(
+        op_mode="real", ros_link=ros, blackbox_dir=str(tmp_path)
+    )
+    try:
+        win.show()
+        if prior_request:
+            # FakeRosLink records requests but never reports backend acceptance.
+            win.btn_arch_lqri.click()
+            button = win.btn_arch_lqri
+            target = "FF_LQRI"
+        else:
+            button = win.btn_arch_pid
+            target = "PID"
+        assert win.active_controller_type == target
+        win.update_state({"connected": True, "armed": True, "mode": "STABILIZE"})
+        before = list(ros.law_calls)
+        button.click()
+        qapp.processEvents()
+        assert ros.law_calls == before, "Reselecting an unconfirmed local law broadcast while armed"
+        if not win.law_interlock_bar.isHidden():
+            assert win._pending_backend_law == target
+            win.btn_confirm_law.click()
+            assert ros.law_calls == before + [target]
+    finally:
+        win.close()
+        qapp.processEvents()
+
+
+@pytest.mark.parametrize("theme", ["dark", "light"])
+def test_armed_interlock_prompt_fits_1016_client(qapp, tmp_path, theme):
+    ros = FakeRosLink()
+    win = dashboard_control.OffshoreControlWindow(
+        op_mode="real", initial_theme=theme, ros_link=ros, blackbox_dir=str(tmp_path)
+    )
+    try:
+        win.show()
+        qapp.processEvents()
+        win.resize(1920, 1016)
+        win.update_state({"connected": True, "armed": True, "mode": "STABILIZE"})
+        win.btn_arch_lqri.click()
+        qapp.processEvents()
+        assert (win.width(), win.height()) == (1920, 1016)
+        assert not win.law_interlock_bar.isHidden()
+        for widget in (win.law_interlock_bar, win.lbl_interlock_prompt,
+                       win.btn_confirm_law, win.btn_cancel_law):
+            assert widget.isVisible()
+            parent = widget.parentWidget()
+            while parent is not None and parent is not win:
+                assert parent.rect().contains(widget.mapTo(parent, widget.rect().topLeft()))
+                assert parent.rect().contains(widget.mapTo(parent, widget.rect().bottomRight()))
+                parent = parent.parentWidget()
+        errors = _text_fit_errors(win)
+        assert not errors, "Text clipping with interlock visible:\n" + "\n".join(errors)
+        assert not ros.law_calls
+    finally:
+        win.close()
+        qapp.processEvents()
 
 
 def matplotlib_rgb_to_hex(rgba) -> str:

@@ -279,8 +279,10 @@ class OffshoreControlWindow(QMainWindow):
         brand_col.setSpacing(0)
         self.lbl_brand_title = QLabel("MANTRA ROV — OFFSHORE CONTROL CONSOLE")
         self.lbl_brand_title.setProperty("role", "brand_title")
+        self.lbl_brand_title.setMinimumWidth(480)
         self.lbl_brand_sub = QLabel("6-DOF Subsea Control & Telemetry System")
         self.lbl_brand_sub.setProperty("role", "brand_sub")
+        self.lbl_brand_sub.setMinimumWidth(430)
         brand_col.addWidget(self.lbl_brand_title)
         brand_col.addWidget(self.lbl_brand_sub)
         hdr.addLayout(brand_col)
@@ -301,16 +303,23 @@ class OffshoreControlWindow(QMainWindow):
         lbl_law = QLabel("LAW:")
         lbl_law.setProperty("role", "card_title")
         self.btn_arch_pid = QPushButton("CASCADED PID")
+        self.btn_arch_pid.setMinimumWidth(165)
         set_variant(self.btn_arch_pid, "active")
         self.btn_arch_pid.clicked.connect(lambda: self.request_law_family_switch("PID"))
 
         self.btn_arch_lqri = QPushButton("18-STATE LQR-I")
+        self.btn_arch_lqri.setMinimumWidth(170)
         set_variant(self.btn_arch_lqri, "default")
         self.btn_arch_lqri.clicked.connect(lambda: self.request_law_family_switch("LQRI"))
 
         law_lay.addWidget(lbl_law)
         law_lay.addWidget(self.btn_arch_pid)
         law_lay.addWidget(self.btn_arch_lqri)
+        self.btn_ff_chip = QPushButton("FF: N/A")
+        self.btn_ff_chip.setToolTip("Requested feedforward: not applicable to PID; backend state not confirmed")
+        self.btn_ff_chip.clicked.connect(lambda: self.on_ff_toggled(not self.ff_enabled))
+        law_lay.addWidget(self.btn_ff_chip)
+        self.btn_ff_chip.setEnabled(False)
         hdr.addWidget(law_box)
 
         # Center Dynamic Status Banner
@@ -413,8 +422,8 @@ class OffshoreControlWindow(QMainWindow):
         # =====================================================================
         self.left_container = QWidget()
         self.scroll_area = self.left_container
-        self.left_container.setMinimumWidth(340)
-        self.left_container.setMaximumWidth(400)
+        self.left_container.setMinimumWidth(350)
+        self.left_container.setMaximumWidth(360)
         left_lay = QVBoxLayout(self.left_container)
         left_lay.setContentsMargins(0, 0, 4, 0)
         left_lay.setSpacing(5)
@@ -446,17 +455,17 @@ class OffshoreControlWindow(QMainWindow):
 
         mode_grid = QGridLayout()
         mode_grid.setSpacing(4)
-        self.btn_mode_manual = QPushButton("Manual Pilot")
+        self.btn_mode_manual = QPushButton("Manual")
         set_variant(self.btn_mode_manual, "active")
         self.btn_mode_manual.clicked.connect(lambda: self.set_rov_mode("MANUAL"))
 
-        self.btn_mode_hold = QPushButton("Station Keep 3D")
+        self.btn_mode_hold = QPushButton("3D Hold")
         self.btn_mode_hold.clicked.connect(lambda: self.set_rov_mode("HOLD"))
 
-        self.btn_mode_prec = QPushButton("Waypoint Precision")
+        self.btn_mode_prec = QPushButton("Waypoint")
         self.btn_mode_prec.clicked.connect(lambda: self.set_rov_mode("AUTO_PRESISI"))
 
-        self.btn_mode_fast = QPushButton("Auto Fast Cruise")
+        self.btn_mode_fast = QPushButton("Fast Cruise")
         self.btn_mode_fast.clicked.connect(lambda: self.set_rov_mode("AUTO_FAST"))
 
         mode_grid.addWidget(self.btn_mode_manual, 0, 0)
@@ -470,11 +479,11 @@ class OffshoreControlWindow(QMainWindow):
         card_spd = SectionCard("Cruise Speed & Subsea Datum")
         spd_top = QHBoxLayout()
         spd_top.setSpacing(5)
-        lbl_spd = QLabel("Target (m/s):")
+        lbl_spd = QLabel("m/s:")
         lbl_spd.setProperty("role", "field_label")
         self.spin_flight_speed = make_spinbox(0.15, 1.50, 0.05, 2, 0.65)
         self.spin_flight_speed.valueChanged.connect(self.set_cruise_speed_val)
-        self.btn_reset_ref = QPushButton("Zero Datum")
+        self.btn_reset_ref = QPushButton("Zero")
         self.btn_reset_ref.setToolTip("Set current ROV position as relative (0, 0, 0) datum")
         self.btn_reset_ref.clicked.connect(self.reset_reference_point)
         spd_top.addWidget(lbl_spd)
@@ -484,10 +493,10 @@ class OffshoreControlWindow(QMainWindow):
 
         seg_row = QHBoxLayout()
         seg_row.setSpacing(4)
-        self.btn_spd_slow = QPushButton("Slow (0.40)")
-        self.btn_spd_cruise = QPushButton("Cruise (0.65)")
+        self.btn_spd_slow = QPushButton("Slow 0.40")
+        self.btn_spd_cruise = QPushButton("Mid 0.65")
         set_variant(self.btn_spd_cruise, "active")
-        self.btn_spd_max = QPushButton("Max (1.20)")
+        self.btn_spd_max = QPushButton("Max 1.20")
         self.btn_spd_slow.clicked.connect(lambda: self.set_cruise_speed_val(0.40))
         self.btn_spd_cruise.clicked.connect(lambda: self.set_cruise_speed_val(0.65))
         self.btn_spd_max.clicked.connect(lambda: self.set_cruise_speed_val(1.20))
@@ -498,6 +507,7 @@ class OffshoreControlWindow(QMainWindow):
 
         self.lbl_pos_dev = QLabel("Datum: (0.00, 0.00, 0.00) m  |  d3D: 0.0 cm")
         self.lbl_pos_dev.setProperty("role", "mono_readout")
+        self.lbl_pos_dev.setWordWrap(True)
         card_spd.body_layout.addWidget(self.lbl_pos_dev)
         left_lay.addWidget(card_spd)
 
@@ -561,10 +571,11 @@ class OffshoreControlWindow(QMainWindow):
             self.btn_return_origin.setToolTip("Teleport ROV back to Gazebo spawn origin (0, 0, -2 m)")
             self.btn_return_origin.clicked.connect(self.return_to_origin)
 
-            self.btn_zero_current = QPushButton("Current 0 N")
+            self.btn_zero_current = QPushButton("0 N")
+            self.btn_zero_current.setToolTip("Set simulated current to 0 N")
             self.btn_zero_current.clicked.connect(lambda: self.set_current_gui("STOP"))
 
-            self.btn_rain_fx = QPushButton("Rain FX: OFF")
+            self.btn_rain_fx = QPushButton("Rain: OFF")
             self.btn_rain_fx.clicked.connect(self.toggle_rain_fx)
 
             sim_r1.addWidget(self.btn_return_origin)
@@ -574,11 +585,14 @@ class OffshoreControlWindow(QMainWindow):
 
             sim_r2 = QHBoxLayout()
             sim_r2.setSpacing(4)
-            btn_sd_norm = QPushButton("Sadeng Normal")
+            btn_sd_norm = QPushButton("Normal")
+            btn_sd_norm.setToolTip("Sadeng normal conditions")
             btn_sd_norm.clicked.connect(lambda: self.set_sadeng_condition("NORMAL"))
-            btn_sd_wind = QPushButton("Sadeng Windy")
+            btn_sd_wind = QPushButton("Windy")
+            btn_sd_wind.setToolTip("Sadeng windy conditions")
             btn_sd_wind.clicked.connect(lambda: self.set_sadeng_condition("BERANGIN"))
-            btn_sd_rain = QPushButton("Sadeng Storm")
+            btn_sd_rain = QPushButton("Storm")
+            btn_sd_rain.setToolTip("Sadeng storm conditions")
             btn_sd_rain.clicked.connect(lambda: self.set_sadeng_condition("HUJAN"))
             sim_r2.addWidget(btn_sd_norm)
             sim_r2.addWidget(btn_sd_wind)
@@ -596,6 +610,8 @@ class OffshoreControlWindow(QMainWindow):
         # RIGHT MAIN WORKSPACE TABS: PILOT VIEW | ENGINEER VIEW | 3D DIGITAL TWIN
         # =====================================================================
         self.tabs = QTabWidget()
+        self.tabs.setUsesScrollButtons(True)
+        self.tabs.tabBar().setElideMode(Qt.ElideNone)
         self.main_splitter.addWidget(self.tabs)
         self.main_splitter.setStretchFactor(0, 0)
         self.main_splitter.setStretchFactor(1, 1)
@@ -893,20 +909,27 @@ class OffshoreControlWindow(QMainWindow):
     # =========================================================================
     def request_law_family_switch(self, family: str) -> None:
         target_backend = ControlLawMapper.ui_to_backend(family, self.ff_enabled)
-        if self.is_armed and target_backend != self.active_controller_type:
+        if target_backend == self.active_controller_type and self._pending_backend_law:
+            self.cancel_pending_law_switch()
+            return
+        if self.is_armed:
             self._pending_backend_law = target_backend
             self.lbl_interlock_prompt.setText(
                 f"INTERLOCK: Vehicle is ARMED. Confirm switch to {target_backend}?"
             )
             self.law_interlock_bar.setVisible(True)
             return
-        self.select_controller_architecture(target_backend, broadcast=True, force=True)
+        self.select_controller_architecture(target_backend, broadcast=True)
 
     def on_ff_toggled(self, enabled: bool) -> None:
         target_backend = ControlLawMapper.ui_to_backend("LQRI", enabled)
-        if self.is_armed and target_backend != self.active_controller_type:
+        if target_backend == self.active_controller_type and self._pending_backend_law:
+            self.law_panel.set_ff_state(self.ff_enabled, emit_signal=False)
+            self.cancel_pending_law_switch()
+            return
+        if self.is_armed:
             # Revert button visual until confirmed
-            self.law_panel.set_ff_state(not enabled, emit_signal=False)
+            self.law_panel.set_ff_state(self.ff_enabled, emit_signal=False)
             self._pending_backend_law = target_backend
             self.lbl_interlock_prompt.setText(
                 f"INTERLOCK: Vehicle is ARMED. Confirm Fossen FF -> {'ON' if enabled else 'OFF'} ({target_backend})?"
@@ -914,14 +937,14 @@ class OffshoreControlWindow(QMainWindow):
             self.law_interlock_bar.setVisible(True)
             return
         self.ff_enabled = bool(enabled)
-        self.select_controller_architecture(target_backend, broadcast=True, force=True)
+        self.select_controller_architecture(target_backend, broadcast=True)
 
     def confirm_pending_law_switch(self) -> None:
         pending = self._pending_backend_law
         self._pending_backend_law = None
         self.law_interlock_bar.setVisible(False)
         if pending:
-            self.select_controller_architecture(pending, broadcast=True, force=True)
+            self.select_controller_architecture(pending, broadcast=True, _confirmed=True)
 
     def cancel_pending_law_switch(self) -> None:
         self._pending_backend_law = None
@@ -932,15 +955,17 @@ class OffshoreControlWindow(QMainWindow):
         arch_name: str,
         broadcast: bool = True,
         force: bool = False,
+        _confirmed: bool = False,
     ) -> None:
         """
-        Switch active validated control law ('PID', 'LQRI', or 'FF_LQRI') and update
-        the contextual sidebar parameter panel.
+        Update the selected law and optionally dispatch a request to the backend.
+        The selection is not proof that the backend applied it. `force` is retained
+        for compatibility and cannot bypass the armed confirmation.
         """
         fam, new_ff = ControlLawMapper.backend_to_ui(arch_name, current_ff=self.ff_enabled)
         norm = ControlLawMapper.ui_to_backend(fam, new_ff)
 
-        if broadcast and self.is_armed and not force and norm != self.active_controller_type:
+        if broadcast and self.is_armed and not _confirmed:
             self._pending_backend_law = norm
             self.lbl_interlock_prompt.setText(
                 f"INTERLOCK: Vehicle is ARMED. Confirm switch to {norm}?"
@@ -955,10 +980,18 @@ class OffshoreControlWindow(QMainWindow):
         set_variant(self.btn_arch_pid, "active" if fam == "PID" else "default")
         set_variant(self.btn_arch_lqri, "active" if fam == "LQRI" else "default")
         self.law_panel.set_law_family(fam, ff_enabled=self.ff_enabled)
+        self.btn_ff_chip.setText(f"FF: {'ON' if self.ff_enabled else 'OFF'}" if fam == "LQRI" else "FF: N/A")
+        self.btn_ff_chip.setToolTip(
+            "Requested Fossen feedforward: "
+            + (("ON" if self.ff_enabled else "OFF") if fam == "LQRI" else "not applicable to PID")
+            + "; backend state not confirmed"
+        )
+        self.btn_ff_chip.setEnabled(fam == "LQRI")
+        set_variant(self.btn_ff_chip, "active" if fam == "LQRI" and self.ff_enabled else "default")
 
         if broadcast and self.ros_thread is not None and hasattr(self.ros_thread, "set_controller_type"):
             self.ros_thread.set_controller_type(norm)
-            self.append_event_log(f"Control law active: {norm}")
+            self.append_event_log(f"Control law requested: {norm} (backend not confirmed)")
 
     # =========================================================================
     # FLIGHT MODES, CRUISE SPEED, DATUM, TETHER & 3D AVOIDANCE
@@ -1225,7 +1258,7 @@ class OffshoreControlWindow(QMainWindow):
         )
         self.engineer_panel.lbl_eng_summary.setText(
             f"CTE: {abs(self.cur_cte) * 100.0:.1f} cm  |  Yaw Err: {self.cur_yaw_err:+.1f} deg  |  "
-            f"Law: {self.active_controller_type}"
+            f"Law: { {'PID': 'PID', 'LQRI': 'LQR-I', 'FF_LQRI': 'FF + LQR-I'}[self.active_controller_type] } (requested)"
         )
         self.camera_hud.update_hud_state(
             heading=self.cur_heading,
@@ -1378,6 +1411,8 @@ class OffshoreControlWindow(QMainWindow):
 
         self._refresh_health_badges(now=now)
 
+        # The transport dispatches requests without controller-state acknowledgement.
+        law = {"PID": "PID", "LQRI": "LQR-I", "FF_LQRI": "FF + LQR-I"}[self.active_controller_type]
         # Priority System Banner
         if self.health_model.leak_detected:
             set_badge(self.lbl_system_status, "CRITICAL: ENCLOSURE LEAK DETECTED — RECOVER VEHICLE!", "critical")
@@ -1390,13 +1425,13 @@ class OffshoreControlWindow(QMainWindow):
         elif t_status == "STALE":
             set_badge(self.lbl_system_status, "CAUTION: TELEMETRY STALE (> 500 ms)", "warning")
         elif t_status == "STANDBY":
-            set_badge(self.lbl_system_status, f"STANDBY — Ready ({self.op_mode.upper()})", "neutral")
+            set_badge(self.lbl_system_status, f"STANDBY — Law: {law} (requested; unconfirmed)", "neutral")
         else:
             fcu_tag = "ARMED" if self.is_armed else "SAFE"
             moos_tag = "ONLINE" if self.moos_online else "LOCAL"
             set_badge(
                 self.lbl_system_status,
-                f"NOMINAL — Law: {self.active_controller_type} | MOOS: {moos_tag} | FCU: {fcu_tag}",
+                f"NOMINAL — Law: {law} (requested; unconfirmed) | MOOS: {moos_tag} | FCU: {fcu_tag}",
                 "nominal",
             )
 
@@ -1688,7 +1723,7 @@ class OffshoreControlWindow(QMainWindow):
         if os.path.isfile(script_path):
             spawn_reaped([sys.executable, script_path, "--rain" if self.rain_fx_active else "--stop-rain"])
         if hasattr(self, "btn_rain_fx"):
-            self.btn_rain_fx.setText(f"Rain FX: {'ON' if self.rain_fx_active else 'OFF'}")
+            self.btn_rain_fx.setText(f"Rain: {'ON' if self.rain_fx_active else 'OFF'}")
             set_variant(self.btn_rain_fx, "active" if self.rain_fx_active else "default")
 
     def return_to_origin(self) -> None:
